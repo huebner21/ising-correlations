@@ -1,0 +1,17 @@
+# Finite Ising reflection argument in Lean
+
+[TetraFold.lean](TetraFold.lean) uses Lean 4.29.0 and Mathlib v4.29.0. The namespace is `TetraFold`.
+
+## What is proved
+
+1. **The single-orbit calculation.** Each site has four labelled spin slots, ordered ++, −+, +− and −−. A mask repeats the appropriate spins when the site lies on a mirror or their intersection. The coordinates `phi` are one quarter of the four Walsh sums with rows 1, i, j and −ij. The theorems `invol`, `transform` and `straighten` exhaustively verify the operations of the two reflections and spin reversal using kernel reduction. Every possible local state can be turned so that its four coordinates become nonnegative.
+2. **Uniform sign.** For any finite family of orbits and any monomial with repetitions, `uniform_nonneg` proves that its uniform sum is nonnegative. If some configuration makes a monomial negative, choose a local turn at each site to straighten that configuration. These choices give a fixed permutation of the entire configuration space. Under this permutation the monomial acquires a constant negative multiplier. Therefore its sum must vanish. This proof replaces a parity expansion at zero coupling.
+3. **Interactions.** Each bond is given by two orbit representatives and a nonnegative coefficient. Its spin interaction is the mean over the four simultaneous image pairs. The coefficient includes the orbit size. Theorem `parseval` diagonalizes this mean exactly. Predicates `Good` and `Preserves` propagate uniform positivity through nonnegative linear combinations, products and exponentials of interaction terms. The exponential argument uses the full convergent series via `HasSum`. Theorems `gibbs` and `expectation` prove positivity of the Gibbs numerator and normalized moment for arbitrary lists of marks. Theorem `smeared` covers products of finite linear combinations of marks with nonnegative coefficients.
+4. **Mixed difference.** Theorems `same_energy` and `vanish` implement the global reflection symmetries. With the first mark on both mirrors, the second on the second mirror and the third on the first, `mixed` proves the nonpositive mixed forward difference for the four actual spin correlations. The size of the finite domain and the ferromagnetic bond list are arbitrary.
+5. **Limits.** Theorem `mixed_limit` transfers the sign of smeared finite moments through successive volume, scaling and point limits, and then through the positive-width difference quotient. The four convergence statements and the positive widths are explicit hypotheses. This is an order argument.
+
+## What remains mathematical input
+
+The formal model is already indexed by site orbits. Identifying a finite Euclidean lattice box with this representation is a paper argument. Padding each orbit to four bits gives a fixed multiplicity for spins on mirrors. Bond representatives in the closed quadrant and coupling times orbit size yield the required interaction. The code does not construct an infinite-volume state, establish convergence or identify the four limiting quantities from the geometry. The derivative sign is proved given those inputs. The continuum minimum uses the separate shape module.
+
+The Walsh transformation and reflection ideas have historical precedents in [Ellis, Monroe and Newman](https://doi.org/10.1007/BF01608495) and [Hegerfeldt](https://doi.org/10.1007/BF01614166). No priority claim is made for either device.

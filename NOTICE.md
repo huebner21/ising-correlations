@@ -1,0 +1,11 @@
+# Ising correlations
+
+Copyright © 2026 K. Hübner · [ORCID](https://orcid.org/0009-0001-6425-9527)
+
+## A tetrahedral extremum for four spins in the critical three-dimensional Ising model
+
+K. Hübner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+The [Lean guide](tetrahedral-3d/lean/README.md) describes the scope of formal verification. The original source includes no third-party library code. The Lean dependency manifest identifies packages obtained separately.
+
+The numerical checker uses the spin dimension and entries for 17 families from C.-H. Chang et al., [Spectra and Correlators in the 3d Ising CFT](https://arxiv.org/abs/2612.29505), Tables 1 and 12. The input ranges are encoded for interval arithmetic. The numerical results across 117 spectra are derived from C.-H. Chang et al., [Extremal spectra of 3d Ising CFT from the Sigma-Epsilon-T system](https://doi.org/10.5281/zenodo.25297979), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [supplement](tetrahedral-3d/numerical/README.md) explains the selection, normalization and finite sums. The archive is obtained from the authors' deposit and is not included.

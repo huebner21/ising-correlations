@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec,tikz}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\definecolor{copper}{HTML}{AC4B1E}
+\definecolor{blue}{HTML}{3655AB}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={A tetrahedral extremum for four spins in the critical three-dimensional Ising model},pdfauthor={K. Hübner},pdfsubject={Mathematical physics}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A tetrahedral extremum in the critical Ising model}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries A tetrahedral extremum for four spins\\in the critical three-dimensional Ising model\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{6pt}
+\begin{abstract}
+We prove that in the critical three-dimensional Ising scaling limit, the ratio of the four-spin correlation to its Gaussian prediction attains its global minimum \(Q_*\) at a regular tetrahedron. Among all configurations of four distinct points, only its conformal images attain the minimum. This settles a prediction of Rychkov, Simmons-Duffin and Zan. The same shapes give a sharp lower bound for the magnitude of the connected correlation relative to the smallest pair product. The proof uses two perpendicular lattice reflections and the conformal scaling theorem stated in Huang's preprint. It gives \(Q_*>1/2\) without any numerical input. Independently, we find \(0.68267837<Q_*<0.68267857\) if the spin dimension and the data for 17 conformal families lie within their published uncertainty ranges.
+\end{abstract}
+
+\section{Where is the relative four-spin effect largest?}
+
+Let \(\phi\) be the scaling limit of the spin field in the critical ferromagnetic Ising model on the simple cubic lattice \(\Z^3\) at zero field. For distinct \(x_1,\ldots,x_4\in\R^3\), write
+\[
+  G_{ij}=\av{\phi(x_i)\phi(x_j)},\qquad
+  G_4=\av{\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4)}.
+\]
+These functions describe correlations at separated points, obtained from smooth averages of the field. For a centered Gaussian field, pair measurements would suffice to predict \(G_4\). The prediction is the Wick sum \(W\) of the three possible pairings,
+\[
+  X=(G_{12}G_{34},\,G_{13}G_{24},\,G_{14}G_{23}),\qquad W=X_1+X_2+X_3 .
+\]
+In the Ising model \(G_4\le W\)~\cite[Appendix B]{RSZ}. The difference \(G_4-W\) is the connected four-spin correlation. To compare shapes independently of overall scale and field normalization, we ask where the ratio \(Q=G_4/W\) is smallest.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={text=ink,font=\small},
+ pair/.style={line width=1.35pt,line cap=round},
+ bullet/.style={circle,fill=ink,inner sep=2pt,outer sep=0pt}]
+\begin{scope}[xshift=-3.3cm]
+\coordinate (a) at (-1.98,.49); \coordinate (b) at (1.94,.97);
+\coordinate (c) at (.25,-.60); \coordinate (d) at (-.32,2.14);
+\fill[sea!5] (a)--(c)--(d)--cycle;
+\fill[blue!6] (b)--(c)--(d)--cycle;
+\draw[pair,sea,densely dashed] (a)--(b);
+\draw[pair,blue] (a)--(c) (b)--(d);
+\draw[pair,copper] (a)--(d) (b)--(c);
+\draw[pair,sea] (c)--(d);
+\foreach \p in {a,b,c,d}\node[bullet] at (\p) {};
+\node[below,font=\small\bfseries] at (0,-.8) {Regular tetrahedron};
+\end{scope}
+\begin{scope}[xshift=3.3cm]
+\coordinate (e) at (0,.36);\coordinate (f) at (0,2.14);
+\coordinate (g) at (-1.54157,-.53);\coordinate (h) at (1.54157,-.53);
+\draw[pair,sea] (e)--(f) (g)--(h);
+\draw[pair,blue] (e)--(g) (f)--(h);
+\draw[pair,copper] (e)--(h) (f)--(g);
+\foreach \p in {e,f,g,h}\node[bullet] at (\p) {};
+\node[below,font=\small\bfseries] at (0,-.8) {Equilateral triangle and center};
+\end{scope}
+\end{tikzpicture}
+\caption{Two configurations with the same minimum. Each color pairs opposite edges. On the left all edges have equal length. On the right each pair contains a radius and a side of the triangle. Thus the product of lengths is independent of the color in both pictures.}
+\label{fig:geometry}
+\end{figure}
+
+Rychkov, Simmons-Duffin and Zan~\cite[Fig.~1 and observation~3]{RSZ} used a truncated conformal block expansion to predict that a regular tetrahedron minimizes \(Q\). Conformal symmetry relates it to many other configurations. For instance, Chang, Liu, Ma and Xu~\cite[eq.~(1.2) and discussion]{CLMX2} showed that halving its altitude while fixing the base leaves \(Q\) unchanged.
+
+We compare different conformal classes by reflecting the spins in two perpendicular lattice planes. This lets us vary two pair products independently while fixing the third. Paulos~\cite[(5.8)]{P} bounds \(Q\) for collinear points. Paulos and Zheng~\cite{PZ} compare theories at fixed positions.
+\clearpage
+
+\section{The theorem and the lattice inequality}
+
+Take spins \(\sigma_v=\pm1\) with Hamiltonian \(\mathcal H=-J\sum_{\{u,v\}}\sigma_u\sigma_v\), where \(J>0\) and each nearest-neighbor bond is counted once. We use the infinite-volume free state at the critical coupling \(K_c=J/(k_{\rm B}T_c)\).
+
+We use the following inputs from Huang's preprint~\cite[Theorem~1.1, opening and parts 1--2]{H}. The rescaled spins converge in smeared moments. Away from coincidences the limiting correlations are real analytic and conformally covariant. After normalization \(G_{ij}=|x_i-x_j|^{-p}\) with \(1<p<3/2\). The fourth cumulant is strictly negative on disjoint nonzero nonnegative smooth tests, so \(Q<1\) somewhere. Our conclusions about the cubic model depend on these inputs.
+
+\begin{theorem}\label{main}
+Let \(Q_*\) be the value of \(Q\) at a regular tetrahedron. In the critical cubic Ising scaling limit, the deficit \(\mathcal D=W-G_4\) satisfies
+\begin{equation}\label{eq:sharp}
+  3(1-Q_*)\min_i X_i\ \le\ \mathcal D\ \le\ (1-Q_*)W,\qquad
+  \tfrac12<Q_*<1 .
+\end{equation}
+Equality in either comparison holds exactly when \(X_1=X_2=X_3\), or equivalently
+\begin{equation}\label{eq:geometry}
+ |x_1-x_2|\,|x_3-x_4|
+ =|x_1-x_3|\,|x_2-x_4|
+ =|x_1-x_4|\,|x_2-x_3|.
+\end{equation}
+Thus \(Q_*\) is the global minimum of \(Q\) over all quadruples of distinct points in \(\R^3\). The minimizers form one conformal class up to relabeling.
+\end{theorem}
+
+Chang, Liu, Ma and Xu~\cite[Theorem~2.12]{CLMX1} prove \(\mathcal D/2\ge c\min_i X_i\) on the lattice for some \(c>0\). Equation~\eqref{eq:sharp} gives the best continuum constant \(c_*=3(1-Q_*)/2\).
+
+We apply the four-spin transformation of~\cite{EM,EMN} to images of one site under two reflections, extending the single-reflection method of~\cite{Sch,Heg}.
+\begin{lemma}\label{fold}
+In a finite cube centered at a lattice site with free boundary at any \(K\ge0\), reflect in the first two coordinate planes. At a representative \((s,t,z)\), \(s,t\ge0\), write \(\sigma_{ij}=\sigma_{(is,jt,z)}\) for \(i,j=\pm1\), repeating spins on the mirrors. Set
+\begin{equation}\label{eq:fold}
+  (A,B,C,D)=\tfrac14\sum_{i,j=\pm1}(1,i,j,-ij)\sigma_{ij}.
+\end{equation}
+Every monomial in these variables at any collection of representatives has nonnegative expectation.
+\end{lemma}
+
+\begin{proof}
+At zero coupling the orbits are independent. Of the sixteen assignments on a full orbit, eight give a single nonzero component equal to \(\pm1\). The others give four components of magnitude \(1/2\), with signs uniform subject to positive product. Every monomial then has mean zero or a positive mean. On a mirror there is just one nonzero component, with uniform sign. The minus in the last coordinate of~\eqref{eq:fold} is essential.
+
+Each bond has a representative with both ends in the closed quadrant. Summing its spin product over the bond orbit gives the orbit size times the dot product of the two vectors in~\eqref{eq:fold}. Indeed, averaging over both reflections counts each image equally and the four sign patterns are orthogonal. Expand the exponential of the sum of these dot products with their nonnegative couplings. Every term has nonnegative zero-coupling average even after multiplication by the given monomial. The expansion converges absolutely in finite volume, and the partition function is positive.
+\end{proof}
+
+\section{Two reflections imply convexity}
+
+Each \(X_i\) acquires the same conformal factors as \(G_4\), so \(Q\) is invariant. Translate one point to \(0\) and invert there. The three remaining points form a triangle with sides proportional to the products in~\eqref{eq:geometry}, since \(\bigl|x/|x|^2-y/|y|^2\bigr|=|x-y|/(|x|\,|y|)\).
+\clearpage
+\noindent The side ratios determine this triangle up to similarity, even in the collinear case. Composing the first inversion, a similarity and the inverse of the second inversion gives a conformal map finite at all four original points. In particular, equilateral triangles in these coordinates correspond exactly to the conformal shape of the regular tetrahedron. Consequently \(G_4=f(X)=WQ\) is symmetric and homogeneous of degree one. Its domain consists of positive triples for which \(X_i^{-1/p}\) are triangle sides, including equality in a triangle inequality.
+
+
+To obtain the derivative signs we keep all four points finite. Label the four points \(0,x,y,d\), arranging the pair products as
+\[
+ X_1=G_{xd}G_{0y},\qquad X_2=G_{yd}G_{0x},\qquad X_3=G_{xy}G_{0d}.
+\]
+Every strict triangle occurs with \(x,y\) on the third axis and \(d_1,d_2>0\). Position its inverted copy with two vertices on that axis, away from \(0\), and the third in the open quadrant. Invert back and dilate to set the common scale. This construction depends locally analytically on the sides by the cosine rule, so \(f\) is analytic on the strict domain and continuous up to degenerate triangles with positive sides.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small,text=ink},
+  pt/.style={circle,inner sep=2pt,outer sep=1pt,fill=ink}]
+\begin{scope}[xshift=-3.35cm]
+\fill[sea!5] (0,0) rectangle (2.12,1.48);
+\draw[ink!52,dashed] (-2.12,0)--(2.12,0) (0,-1.47)--(0,1.48);
+\node[pt] at (0,0) {};
+\node[left] at (-.02,.25) {\(0\)};
+\foreach \x/\tag in {1.38/+,-1.38/-} {
+  \node[pt,fill=copper,label=below:\(x_{\tag}\)] at (\x,0) {};
+}
+\foreach \y/\tag in {1.02/+,-1.02/-} {
+  \node[pt,fill=blue,label=right:\(y_{\tag}\)] at (0,\y) {};
+}
+\node[pt,fill=sea,label=right:\(d\)] at (1.43,1.08) {};
+\node[below,font=\small\bfseries] at (0,-1.55) {View along the common axis};
+\end{scope}
+\begin{scope}[xshift=3.25cm]
+\fill[sea!5] (-1.35,-.93) rectangle (1.35,.93);
+\draw[->,ink!75] (-1.92,-1.32)--(2.17,-1.32) node[right] {\(X_1\)};
+\draw[->,ink!75] (-1.92,-1.32)--(-1.92,1.44) node[above] {\(X_2\)};
+\draw[ink!45] (-1.35,-.93) rectangle (1.35,.93);
+\foreach \x/\y/\val/\shade in {-1.35/-.93/-/copper,1.35/.93/-/copper,-1.35/.93/+/sea,1.35/-.93/+/sea}{
+  \node[circle,fill=\shade,minimum size=13pt,inner sep=0pt,text=white] at (\x,\y) {\(\val\)};
+}
+\node[right] at (1.61,.93) {\(h_2\)};
+\node[right] at (1.61,-.93) {\(l_2\)};
+\node[above] at (-1.35,1.13) {\(l_1\)};
+\node[above] at (1.35,1.13) {\(h_1\)};
+\node[below,font=\small\bfseries] at (0,-1.55) {Signs at fixed \(X_3\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The two mirror planes appear edge-on as dashed lines. The choices \(x_\pm\) and \(y_\pm\) vary \(X_1\) and \(X_2\) separately. The right panel shows the coefficients of the four evaluations of \(f\) in~\eqref{eq:diff}.}
+\label{fig:mirror}
+\end{figure}
+
+Now move the two axial points to \(x=(\pm u,0,s)\), \(y=(0,\pm v,t)\), with \(u,v>0\) small. Their signs select the larger or smaller value \(h_i>l_i\) of \(X_i\), independently for \(i=1,2\), while \(X_3\) stays fixed. With this third argument suppressed, reflection symmetry gives
+\begin{equation}\label{eq:diff}
+ \begin{split}
+ 0\le 4\av{A(0)B(u,0,s)C(0,v,t)D(d)}
+   ={}&f(h_1,l_2)+f(l_1,h_2)\\
+     &-f(h_1,h_2)-f(l_1,l_2).
+ \end{split}
+\end{equation}
+For the equality, reflect the image chosen for \(d\) back to \(d\) in each term. The signs in~\eqref{eq:fold} leave the two opposite choices for \(x,y\) with positive coefficients.
+
+To pass Lemma~\ref{fold} to~\eqref{eq:diff}, replace each mark by a nonnegative radial bump of unit mass before taking the indicated signed combinations. At fixed \(u,v\) take supports small enough to separate distinct images and to stay clear of every mirror not containing the center. Symmetry about mirrors containing a center makes each projection a nonnegative sum of its lattice components. Take free exhaustion, then the smeared scaling limit, then shrink the bumps. Only now let \(u,v\) tend to zero. For small offsets the rectangle lies in the strict domain. Dividing by its area \((h_1-l_1)(h_2-l_2)\) gives the average of \(-f_{12}\) there, which converges to its value at the chosen point. Permutations give all three signs.
+
+For the Hessian \(M=\nabla^2 f\), homogeneity gives \(MX=0\). Therefore
+\begin{equation}\label{eq:quadratic}
+ v^{\mathsf T} M v
+   =\sum_{i<j}(-M_{ij})X_iX_j
+       \left(\frac{v_i}{X_i}-\frac{v_j}{X_j}\right)^2\ge0.
+\end{equation}
+This proves convexity along any segment inside the strict domain.
+
+\clearpage
+\section{The two sharp comparisons}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{The minimum of \(Q\).}
+Normalize \(W=3\) and order the entries of \(X\) as \(x\ge y\ge z\). Keep \(x\) fixed and interpolate between \((x,y,z)\) and \((x,z,y)\). The shortest side \(x^{-1/p}\) stays fixed, and the difference of the two longer sides decreases up to the midpoint. For \(y>z\) the open segment therefore consists of strict triangles, even if an endpoint is degenerate. Convexity, symmetry and continuity give
+\[
+ f(x,y,z)\ \ge\ f(x,m,m),\qquad m=(y+z)/2.
+\]
+The remaining triangles have two equal longer sides and are all strict. On this family
+\[
+ g(t)=\tfrac13 f(1+2t,1-t,1-t),\qquad 0\le t<1 ,
+\]
+is convex by~\eqref{eq:quadratic}. Symmetry gives \(g'(0)=0\), so \(Q\ge g((x-1)/2)\ge g(0)=Q_*\).
+In particular \(Q_*<1\), since some quartet has \(Q<1\). Equality at any positive \(t\) would make \(g\) constant on an interval and, by analyticity, throughout \(0<t<1\). But the Griffiths inequalities~\cite{GKS} give \(f(X)\ge\max_i X_i\), first for lattice spins and then by nonnegative smearing. Thus \(g(t)\ge(1+2t)/3\), which exceeds \(Q_*\) near \(1\). Equality forces \(x=1\) and then \(x=y=z=1\). This proves the upper bound with equality characterized.
+
+\emph{Comparison with the smallest pairing.}
+We prove that \(\mathcal D=W-f\) increases strictly in each coordinate in the interior. We have \(\mathcal D_{ij}\ge0\) for \(i\ne j\). To estimate the first derivative, assume only that \(y\ge z\). Decreasing \(y\) to \(z\) increases the side \(y^{-1/p}\) up to \(z^{-1/p}\). This preserves all strict triangle inequalities, so
+\[
+ \mathcal D_1(x,y,z)\ \ge\ \mathcal D_1(x,z,z).
+\]
+The function \(u\mapsto\mathcal D(u,z,z)\) is concave and nonnegative on the whole interval \(u>z/2^p\). A negative derivative would force negative values at large \(u\). A zero derivative would make the function constant from that point onward, and hence on the entire interval by analyticity. This contradicts
+\[
+ \mathcal D_1(z,z,z)=\mathcal D(z,z,z)/(3z)=1-Q_*>0,
+\]
+where the first equality follows from symmetry and homogeneity.
+
+Order the entries again as \(x\ge y\ge z\). First decrease \(x\) to \(y\), lengthening the shortest side. Then decrease the two equal entries to \(z\), lengthening the two shorter sides together. Every nonconstant step has strict triangles in its interior, even from a degenerate start. By continuity and the derivative sign,
+\[
+ \mathcal D(x,y,z)\ \ge\ \mathcal D(z,z,z)=3(1-Q_*)z,
+\]
+with equality only when all entries coincide.
+
+\emph{A lower bound for \(Q_*\).}
+Place two spins at \(\pm e_3\) and the other two at \(u=(\sqrt3/2,1/2,0)\) and \(v=(\sqrt3/2,-1/2,0)\). All opposite distance products are \(2\). Reflect \(v\) across the plane \(x_1=0\) to \(-u\). This can only decrease \(G_4\). Indeed, the difference is twice the expectation of the two fixed spins times the odd projections at \(u,v\). It is nonnegative by the one-mirror version of Lemma~\ref{fold}, using just the half sum and half difference on each orbit and the same smearing argument. After a common rescaling the pair products change from \((1,1,1)\) to \((1,1,2^{-p})\). The switching bound \(\mathcal D\le2\min_i X_i\)~\cite[(2.24)--(2.25)]{CLMX1} passes to separated points by smearing, giving
+\[
+ 3Q_* = f(1,1,1)\ge f(1,1,2^{-p})\ge 2-2^{-p}>3/2.\qedhere
+\]
+\end{proof}
+
+\par\smallskip\noindent\textbf{Lean companion.}
+The formalization~\cite{companion} checks the orbit sign, inversion, mixed difference limit and convexity. \texttt{Tetrahedron.at\_points} proves the minimum and its equality case under explicit hypotheses on the folded limits, regularity, symmetry, homogeneity, the Griffiths bound and a strict deficit. The lattice realization, scaling theorem, rectangle construction, lower comparison and bound \(Q_*>1/2\) remain outside Lean.
+
+\clearpage
+\section{How far below the Gaussian value?}\label{sec:estimate}
+
+Rychkov, Simmons-Duffin and Zan~\cite{RSZ} estimated \(Q_*\simeq0.683\). C.-H.~Chang et al.~\cite[Fig.~10(b)]{Spectra} report \(0.6827\). We estimate \(Q_*\simeq0.68268\). Under the spectral assumptions below, bounding the omitted terms gives \(\boxed{0.68267837<Q_*<0.68267857}\).
+
+\par\smallskip\noindent\textbf{The retained terms.}
+Choose a conformal frame with points \(0,z,1,\infty\) in a plane. Divide the four-point function by the pairing of the first two and last two points. In radial coordinates \(\rho=R e^{i\theta}\), \(v=\cos\theta\), \(z=4\rho/(1+\rho)^2\), the resulting function has the expansion~\cite{HR}
+\[
+ H(R,v)=1+\sum_{q,j} a_{qj} R^q P_j(v),\qquad a_{qj}\ge0 .
+\]
+Here \(P_j\) is the Legendre polynomial with \(P_j(1)=1\). The three pairings agree at \(z=e^{i\pi/3}\), so \(3Q_*=H(r,0)\) with \(r=2-\sqrt3\). We assume the positive three-dimensional conformal expansion with even spins \(j\). Each family consists of one primary operator and the descendants obtained by taking derivatives. Unitarity gives \(q\ge j+1\) for spinning primaries. For scalars the Wick bound gives \(H(R,1)-1=O(R^p)\), hence \(q\ge p>1\) by positivity. Both bounds imply \(q\ge j+1\) for descendants since spin increases by at most the level.
+
+We take \(\Delta_\sigma=p/2=0.5181488023(33)\) and 17 families in the spin--spin channel from~\cite[Tables~1 and 12]{Spectra}. For a primary of dimension \(\Delta\), spin \(j\) and three-point coefficient \(\lambda\), the leading term is \(\lambda^2(4R)^\Delta P_j(v)\) in the normalization of~\cite[eq.~(2.11)]{Spectra}. Let \(S\) include the identity and the terms through level 24 from the radial Casimir recurrence~\cite{HR}. At the central inputs \(S(r,0)/3=0.682679392788\ldots\). This exceeds the first interval below because omitted terms can have either sign at \(v=0\).
+
+\par\smallskip\noindent\textbf{Bounding the remainder.}
+For a test point \(z_i\), write \((R_i,v_i)\) and \((s_i,c_i)\) for the radial coordinates of \(z_i\) and \(1-z_i\). Crossing gives \(H(R_i,v_i)=h_i^p H(s_i,c_i)\), with \(h_i=|z_i/(1-z_i)|\). For each sign \(e=\pm1\), choose real weights \(g_i\) so that for all allowed \(q,j\),
+\[
+ \sum_i g_i\big[(R_i/r)^q P_j(v_i)-h_i^p(s_i/r)^q P_j(c_i)\big]\ \ge\ eP_j(0).
+\]
+Multiply by the omitted \(a_{qj}r^q\) and sum. Absolute convergence follows by comparison with the aligned series at each radius. Crossing then gives the two bounds
+\[
+  3e Q_*\ \le\ eS(r,0)+\sum_i g_i\big[h_i^p S(s_i,c_i)-S(R_i,v_i)\big].
+\]
+The checker~\cite{companion} verifies the weights using 160-bit interval arithmetic. For \(j+1\le q\le36\) it bounds the interpolation error by the second derivative bound times the squared mesh size divided by eight. For \(q\ge36\) the positive term at \(R_i/r=3/2,\ v_i=1\) dominates using \(|P_j|\le1\).
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\hline
+Assumed input ranges & Lower bound for \(Q_*\) & Upper bound for \(Q_*\)\\\hline
+17 families, quoted uncertainties & 0.68267837 & 0.68267857\\
+17 families, tenfold uncertainties & 0.6826778 & 0.6826794\\
+Five lowest retained families, tenfold uncertainties & 0.6826738 & 0.6826842\\\hline
+\end{tabular}
+\end{center}
+The intervals apply to every consistent completion within the indicated ranges, including that for \(\Delta_\sigma\). They do not establish that one exists. The inputs mix parameter ranges and statistical errors from numerical optimization~\cite[Table~1 and \S2.3.3]{Spectra}, so a confidence level cannot be assigned.
+
+\par\smallskip\noindent\textbf{Variation across spectra.}
+We also evaluated the finite sum over all states with \(q<20\) in each of the 117 published spectra~\cite{data}. The 97 runs reporting optimality gave \(0.68267834\) to \(0.68267854\), rounded outwards. Including the 20 runs that hit their iteration limit left this range unchanged. It measures variation across these runs and does not cover systematic error.
+\clearpage
+
+\section{Discussion}
+
+Four probes in a single plane suffice to see the largest relative departure from Gaussian behavior in a three-dimensional magnet. Place them at the vertices and center of an equilateral triangle (Figure~\ref{fig:geometry}), then compare the four-spin correlation with the Wick sum measured at those same points. The prediction concerns the critical scaling limit. Finite lattice spacing can change the optimum.
+
+There is also a probabilistic interpretation. Superpose two independent lattice currents, one with the four marked sources and one sourceless. The probability that all four marks lie in the same component is \((Q^{-1}-1)/2\) by switching~\cite[eqs.~(B.10)--(B.12)]{RSZ}. For nonnegative probes with disjoint supports, average over the sites with weights proportional to the product of the probes times the lattice four-spin function. This gives the same formula for the smeared ratio. In the scaling limit followed by the limit of narrow probes, the tetrahedral class therefore maximizes this probability.
+
+The estimate in Section~\ref{sec:estimate} corresponds to a \(31.73\%\) reduction from the Gaussian prediction. In the normalization of~\cite{CLMX1}, it puts the sharp continuum constant \(c_*\) near \(0.47598\).
+
+\par\smallskip\noindent\textbf{Other dimensions.}
+In two dimensions the exact formula gives \(Q_*=1/\sqrt6\) at equal pair products~\cite[eqs.~(6)--(7)]{RSZ}. In dimensions four and higher the critical nearest-neighbor scaling limits are Gaussian~\cite[\S1]{ADC}, so \(Q=1\) for every shape.
+
+\par\smallskip\noindent\textbf{Methodology.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\begingroup\fontsize{9.25}{10.15}\selectfont\setlength{\parskip}{0pt}\titlespacing*{\section}{0pt}{8pt}{5pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2pt}\setlength{\parsep}{0pt}
+\bibitem{RSZ} S. Rychkov, D. Simmons-Duffin and B. Zan.
+Non-gaussianity of the critical 3d Ising model.
+\href{https://doi.org/10.21468/SciPostPhys.2.1.001}{\emph{SciPost Phys.} \textbf{2}, 001 (2017)}.
+\bibitem{CLMX2} C.-M. Chang, R. Liu, W.-J. Ma and F. Xu.
+From the 3D lattice Ising model to the Ising CFT. II. A unique conformal field theory.
+\href{https://hexagonmath.org/2612.03251v1}{Hexagon 2612.03251v1 (2026)}.
+\bibitem{P} M. F. Paulos. Dispersion relations and exact bounds on CFT correlators. \href{https://doi.org/10.1007/JHEP08(2021)166}{\emph{JHEP} \textbf{08}, 166 (2021)}.
+\bibitem{PZ} M. F. Paulos and Z. Zheng.
+Bounding 3d CFT correlators.
+\href{https://doi.org/10.1007/JHEP04(2022)102}{\emph{J. High Energy Phys.} \textbf{04}, 102 (2022)}.
+\bibitem{H} T. C. Huang (contributor).
+Construction of the three-dimensional Ising conformal field theory.
+\href{https://hexagonmath.org/2612.02399v2}{Hexagon 2612.02399v2 (2026)}.
+\bibitem{CLMX1} C.-M. Chang, R. Liu, W.-J. Ma and F. Xu.
+From the 3D lattice Ising model to the Ising CFT. I. A non-Gaussian interacting quantum field theory.
+\href{https://hexagonmath.org/2612.02172v1}{Hexagon 2612.02172v1 (2026)}.
+\bibitem{EM} R. S. Ellis and J. L. Monroe. A simple proof of the GHS and further inequalities.
+\href{https://doi.org/10.1007/BF01608545}{\emph{Commun. Math. Phys.} \textbf{41}, 33--38 (1975)}.
+\bibitem{EMN} R. S. Ellis, J. L. Monroe and C. M. Newman.
+The GHS and other correlation inequalities for a class of even ferromagnets.
+\href{https://doi.org/10.1007/BF01608495}{\emph{Commun. Math. Phys.} \textbf{46}, 167--182 (1976)}.
+\bibitem{Sch} R. Schrader. New correlation inequalities for the Ising model and \(P(\varphi)\) theories.
+\href{https://doi.org/10.1103/PhysRevB.15.2798}{\emph{Phys. Rev. B} \textbf{15}, 2798 (1977)}.
+\bibitem{Heg} G. C. Hegerfeldt.
+Correlation inequalities for Ising ferromagnets with symmetries.
+\href{https://doi.org/10.1007/BF01614166}{\emph{Commun. Math. Phys.} \textbf{57}, 259--266 (1977)}.
+\bibitem{GKS} D. G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\href{https://doi.org/10.1063/1.1664600}{\emph{J. Math. Phys.} \textbf{9}, 466--484 (1968)}.
+\bibitem{Spectra} C.-H. Chang, V. Dommes, R. S. Erramilli, P. Kravchuk, M. S. Mitchell, D. Poland and D. Simmons-Duffin.
+Spectra and correlators in the 3d Ising CFT.
+\href{https://arxiv.org/abs/2612.29505}{arXiv:2612.29505 (2026)}.
+\bibitem{HR} M. Hogervorst and S. Rychkov.
+Radial coordinates for conformal blocks.
+\href{https://doi.org/10.1103/PhysRevD.87.106004}{\emph{Phys. Rev. D} \textbf{87}, 106004 (2013)}.
+\bibitem{data} C.-H. Chang et al. Extremal spectra of 3d Ising CFT from the Sigma-Epsilon-T system.
+\href{https://doi.org/10.5281/zenodo.25297979}{Zenodo 25297979 (2026)}.
+\bibitem{ADC} M. Aizenman and H. Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and \(\phi_4^4\) models.
+\href{https://doi.org/10.4007/annals.2021.194.1.3}{\emph{Ann. of Math.} \textbf{194}, 163--235 (2021)}.
+\bibitem{companion} K. H\"ubner. \emph{A tetrahedral extremum for four spins}. Lean 4.29.0 proofs and numerical supplement.
+\href{https://github.com/huebner21/ising-correlations/releases/tag/tetrahedral-3d-v1}{GitHub, ising-correlations, release \texttt{tetrahedral-3d-v1} (2026)}.
+\end{thebibliography}
+\endgroup
+\end{document}

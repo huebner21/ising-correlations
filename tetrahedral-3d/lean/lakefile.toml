@@ -1,0 +1,12 @@
+name = "Tetrahedron"
+version = "0.1.0"
+defaultTargets = ["Tetrahedron"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "Tetrahedron"
+roots = ["Tetrahedron", "TetraBridge", "TetraShape", "TetraFold", "TetraGeometry", "TetraRectangle"]

@@ -1,0 +1,19 @@
+Partial central sum at level 24 [0.6826793927882245171321666034510733304874249559 +/- 3.69e-47]
+sign 1 q cells 191 signed bound divided by sign 0.6826784718632498 +/- 2.4562759204371787e-07
+Endpoint used, sign 1 signed bound converted to Q [0.68267856065515826208016708811188226914984774170 +/- 4.28e-48]
+sign -1 q cells 198 signed bound divided by sign 0.6826784330005372 +/- 1.559829627684195e-07
+Endpoint used, sign -1 signed bound converted to Q [0.68267837313944484356337249901656318071527445341 +/- 3.92e-48]
+For 17 families, halfwidth multiplier 1, 0.68267837 < Q < 0.68267857
+
+sign 1 q cells 191 signed bound divided by sign 0.6826784717553537 +/- 2.4574008037347994e-06
+Endpoint used, sign 1 signed bound converted to Q [0.68267936042511143670970051521792152953829773484 +/- 3.09e-48]
+sign -1 q cells 198 signed bound divided by sign 0.6826784330329017 +/- 1.5605163738996453e-06
+Endpoint used, sign -1 signed bound converted to Q [0.68267783429752283062088433652747283075251721000 +/- 7.57e-49]
+For 17 families, halfwidth multiplier 10, 0.6826778 < Q < 0.6826794
+
+sign 1 q cells 191 signed bound divided by sign 0.6826832723382301 +/- 2.336090158649995e-06
+Endpoint used, sign 1 signed bound converted to Q [0.68268414088046210927903418832984293667026887002 +/- 4.85e-48]
+sign -1 q cells 198 signed bound divided by sign 0.6826744934481965 +/- 1.4667573573490245e-06
+Endpoint used, sign -1 signed bound converted to Q [0.68267389766687505653089386275713003098197329321 +/- 2.26e-48]
+For 5 families, halfwidth multiplier 10, 0.6826738 < Q < 0.6826842
+
