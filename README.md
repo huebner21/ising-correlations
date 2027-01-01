@@ -2,9 +2,17 @@
 
 Research papers, formal proofs and reproducible calculations by [K. Hübner](https://orcid.org/0009-0001-6425-9527). Each paper has a directory and a versioned release.
 
+## The first non-Gaussian correction for four spins in the critical four-dimensional Ising model
+
+[Paper](tetrahedral-4d/Paper/main.pdf) · [LaTeX](tetrahedral-4d/Paper/main.tex) · [Lean 4](tetrahedral-4d/Lean) · [Arithmetic checks](tetrahedral-4d/Checks) · [Release](https://github.com/huebner21/ising-correlations/releases/tag/tetrahedral-4d-v1)
+
+In four dimensions the ratio tends to one for every separated shape under the subcritical estimates in Zahid’s preprint. The leading relative deficit is a shape-dependent coefficient divided by the logarithm of the separation scale. The coefficient is about 27 percent larger for a regular tetrahedron than for a square. Its sharp maximum and the two-sided stability bounds have an independent proof for the integral.
+
+[Reproduction instructions](tetrahedral-4d/README.md) · [What Lean verifies](tetrahedral-4d/Lean/README.md)
+
 ## A tetrahedral extremum for four spins in the critical three-dimensional Ising model
 
-[Paper](tetrahedral-3d/paper/main.pdf) · [LaTeX](tetrahedral-3d/paper/main.tex) · [Lean 4](tetrahedral-3d/lean) · [Numerical supplement](tetrahedral-3d/numerical) · [Release](https://github.com/huebner21/ising-correlations/releases/tag/tetrahedral-3d-v1)
+[Hexagon](https://hexagonmath.org/2612.13352v1) · [Paper](tetrahedral-3d/paper/main.pdf) · [LaTeX](tetrahedral-3d/paper/main.tex) · [Lean 4](tetrahedral-3d/lean) · [Numerical supplement](tetrahedral-3d/numerical) · [Release](https://github.com/huebner21/ising-correlations/releases/tag/tetrahedral-3d-v1)
 
 Which four points show the largest relative departure from Gaussian behavior? For the critical three-dimensional Ising scaling limit, the ratio of the four-spin correlation to the sum of its three pair products has a global minimum at a regular tetrahedron. Its conformal images are exactly the minimizers. In a plane, the vertices of an equilateral triangle together with its center give the same minimum.
 

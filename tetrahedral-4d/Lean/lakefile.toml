@@ -1,0 +1,12 @@
+name = "FourSpin"
+version = "0.1.0"
+defaultTargets = ["FourSpin"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "FourSpin"
+roots = ["TetraGeometry", "FourShape", "FourPoints", "FourIteration", "FourLimit", "FourMass", "FourStability", "FourIntegrated", "FourValue", "FourError", "FourSpin"]

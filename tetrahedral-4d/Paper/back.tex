@@ -1,0 +1,38 @@
+\paragraph{Formal verification and reproduction.}
+The Lean companion~\cite{companion} proves the simplex maximum, equality cases, stability bounds and Jacobian integral. It also checks the reduction to a logarithmic integral, its truncation bound, and the iteration and limit arguments given their estimates. The lattice currents, critical pair limit, spatial sums, reduction to the simplex and Clausen evaluation remain written proofs. Zahid's scalar theorem and separate annulus proof~\cite{Zcode} were not replayed. A Python check encloses the constants by rational arithmetic.
+
+\paragraph{Methodology.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\begingroup\fontsize{9.5}{11}\selectfont\setlength{\parskip}{0pt}\titlespacing*{\section}{0pt}{8pt}{5pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.25pt}\setlength{\parsep}{0pt}
+\bibitem{ADC} M. Aizenman and H. Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and $\phi_4^4$ models.
+\href{https://doi.org/10.4007/annals.2021.194.1.3}{\emph{Ann. of Math.} \textbf{194}, 163--235 (2021)}.
+\href{https://doi.org/10.4007/annals.2024.199.1.7}{Corrigendum, \textbf{199}, 479 (2024)}.
+Numbering follows \href{https://arxiv.org/abs/1912.07973v4}{arXiv:1912.07973v4}.
+\bibitem{RSZ} S. Rychkov, D. Simmons-Duffin and B. Zan.
+Non-gaussianity of the critical 3d Ising model.
+\href{https://doi.org/10.21468/SciPostPhys.2.1.001}{\emph{SciPost Phys.} \textbf{2}, 001 (2017)}.
+\bibitem{three} K. H\"ubner. A tetrahedral extremum for four spins in the critical three-dimensional Ising model.
+\href{https://hexagonmath.org/2612.13352v1}{Hexagon 2612.13352v1 (2026)}.
+\bibitem{DCP} H. Duminil-Copin and R. Panis. New lower bounds for the (near) critical Ising and $\varphi^4$ models' two-point functions.
+\href{https://doi.org/10.1007/s00220-025-05236-2}{\emph{Commun. Math. Phys.} (2025)}. \href{https://arxiv.org/abs/2404.05700v2}{arXiv:2404.05700v2}.
+\bibitem{Panis} R. Panis. Mass scaling of the near-critical Ising model in dimensions $d\ge4$.
+\href{https://arxiv.org/abs/2608.24868}{arXiv:2608.24868 (2026)}.
+\bibitem{Z} A. Zahid. Random currents and logarithmic critical behaviour of the four-dimensional Ising model.
+\href{https://hexagonmath.org/2612.02821v1}{Hexagon 2612.02821v1 (2026)}.
+\bibitem{DT} A. I. Davydychev and J. B. Tausk. A magic connection between massive and massless diagrams.
+\href{https://doi.org/10.1103/PhysRevD.53.7381}{\emph{Phys. Rev. D} \textbf{53}, 7381--7384 (1996)}. \href{https://arxiv.org/abs/hep-ph/9504431}{arXiv:hep-ph/9504431}.
+\bibitem{Zcode} A. Zahid. \href{https://github.com/arhamzahid235711/ising4d/blob/941ef997bb44da28a2b82e72d164567cdac6fbe0/Ising4D/formal/Main.lean}{\texttt{Ising4D/formal/Main.lean}} and \href{https://github.com/arhamzahid235711/ising4d/blob/941ef997bb44da28a2b82e72d164567cdac6fbe0/Ising4D/formal/GridPaper.lean\#L24}{\texttt{GridPaper.lean}, theorem \texttt{Grid.paper\_gap}}. Companion to~\cite{Z}, revision \texttt{941ef997bb44} (2026).
+\bibitem{CJN} F. Camia, J. Jiang and C. M. Newman. Monotonicity of Ursell functions in the Ising model.
+\href{https://arxiv.org/abs/2207.12247}{\emph{Commun. Math. Phys.} \textbf{401}, 2459--2482 (2023)}.
+\bibitem{CJNe} F. Camia, J. Jiang and C. M. Newman. Erratum to: Monotonicity of Ursell functions in the Ising model.
+\href{https://arxiv.org/abs/2611.09151}{arXiv:2611.09151 (2026)}.
+\bibitem{PTriv} R. Panis. Triviality of the scaling limits of critical Ising and $\varphi^4$ models with effective dimension at least four. \href{https://arxiv.org/abs/2309.05797v2}{arXiv:2309.05797v2}.
+\bibitem{BDH} A. Bissi, P. Dey and T. Hansen. Dispersion relation for CFT four-point functions. \href{https://arxiv.org/abs/1910.04661}{arXiv:1910.04661 (2019)}.
+\bibitem{companion} K. H\"ubner. \emph{Four-spin correlations in four dimensions}. \href{https://github.com/huebner21/ising-correlations/releases/tag/tetrahedral-4d-v1}{Lean 4.29.0 proofs and arithmetic checks, v1 (2027)}.
+\end{thebibliography}
+\endgroup
+\end{document}

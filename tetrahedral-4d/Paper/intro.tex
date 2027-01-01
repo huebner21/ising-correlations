@@ -1,0 +1,57 @@
+\begin{abstract}
+We determine the leading error in the Gaussian prediction for four-spin correlations in the critical Ising model on the four-dimensional cubic lattice. Assuming the subcritical estimates in Zahid's preprint, we prove that when all six distances grow in proportion to $L$, the relative deficit is asymptotic to a shape-dependent coefficient divided by $\log L$. We recover the leading coefficient for four prescribed sites even though the available lower estimate averages over two of them. Independently of the lattice assumptions, we prove that the coefficient attains its global maximum of $0.2604341376\ldots$ precisely at regular tetrahedra and their conformal images. It is about $27\%$ larger there than at a square. We give two-sided bounds on the quadratic loss near the maximum.
+\end{abstract}
+
+\section{Where is the Gaussian prediction least accurate?}
+
+In a Gaussian field, pair correlations determine the four-point function. In the critical Ising model on $\Z^4$, Aizenman and Duminil-Copin~\cite{ADC} proved that subsequential scaling limits of spin fluctuations are Gaussian. For four distant sites, how large is the remaining discrepancy, and how does it depend on their shape?
+
+In a finite box $\Lambda\subset\Z^4$ the spins $\sigma_v=\pm1$ have zero-field weight
+\[
+ \exp\left(\beta\sum_{\{u,v\}\subset\Lambda:\,|u-v|_2=1}\sigma_u\sigma_v\right)
+\]
+with each bond counted once. Let $\beta_c$ be the onset of positive spontaneous magnetization in the plus state. In the infinite-volume free state at $\beta_c-t$ write
+\[
+ G_t(y)=\av{\sigma_0\sigma_y},\qquad G_{4,t}(X)=\Big\langle\prod_{i=1}^4\sigma_{X_i}\Big\rangle,\qquad
+ X=(X_1,X_2,X_3,X_4).
+\]
+The Gaussian prediction $W_t$ sums over $12\mid34,13\mid24,14\mid23$. We also use the half deficit $I_t$.
+\[
+ W_t(X)=\sum_{ij\mid kl}G_t(X_i-X_j)G_t(X_k-X_l),\qquad
+ I_t(X)=\tfrac12(W_t(X)-G_{4,t}(X)).
+\]
+
+\begin{theorem}\label{thm:main}
+Assume the estimates of~\cite{Z} listed in Sections~\ref{sec:input}--\ref{sec:pair} for the lattice limit only.
+Let $X_i=X_i(L)\in\Z^4$ with $X_i/L\to x_i$ as $L\to\infty$, where $x_1,\ldots,x_4\in\R^4$ are distinct. Set $Q_L=G_{4,0}(X)/W_0(X)$. Write $d_{ij}=|x_i-x_j|_2$ for Euclidean distances and
+\[
+  (Y_1,Y_2,Y_3)=\big((d_{12}d_{34})^{-2},(d_{13}d_{24})^{-2},(d_{14}d_{23})^{-2}\big),
+  \qquad S=Y_1+Y_2+Y_3.
+\]
+
+We obtain
+\begin{equation}\label{eq:star}
+ \lim_{L\to\infty}(\log L)(1-Q_L)
+ =\mathcal C(x_1,x_2,x_3,x_4)
+ :=\frac{1}{3\pi^2 S}\int_{\R^4}\prod_{i=1}^4 |x_i-v|_2^{-2}\,d^4v .
+\end{equation}
+Convergence to $\mathcal C(X/L)$ is uniform on compact sets off the diagonals. The sharp maximum is
+\begin{equation}\label{eq:max}
+ \mathcal C_*=\frac{4}{9\sqrt3}\operatorname{Cl}_2(\pi/3)
+ =0.26043413763216209895\ldots,
+ \qquad \operatorname{Cl}_2(\theta)=\sum_{k\ge1}\frac{\sin(k\theta)}{k^2}.
+\end{equation}
+It occurs precisely when $Y_1=Y_2=Y_3$, equivalently on the conformal orbit of a regular tetrahedron. More precisely, for $V=\sum_{i<j}(Y_i-Y_j)^2$,
+\begin{equation}\label{eq:stab}
+ \frac{V}{18 S\max_i Y_i}\ \le\ \mathcal C_*-\mathcal C\
+ \le\ \frac{V}{18 S\min_i Y_i}.
+\end{equation}
+\end{theorem}
+
+\input{geometry}
+In three dimensions the ratio itself distinguishes shapes~\cite{RSZ,three}. Here every separated shape gives $Q_L\to1$. It is the coefficient of $1/\log L$ that distinguishes them. Near equality the loss in this coefficient is $(1/6+o(1))V/S^2$ by~\eqref{eq:stab}.
+
+\paragraph{What must be recovered from the integrated estimate.}
+The improved tree bound of~\cite{ADC} suppresses four-point connections by a power of the bubble sum. The estimates in~\cite{DCP,Panis} control the scale of a pair. Zahid~\cite{Z} derives logarithmic asymptotics for bulk quantities. His identity (13.3) and its upper bound keep all four sites fixed, but his lower estimate uses (13.4), which sums over two of them. A small error after summation could conceal a large relative error for one quartet.
+
+Section~\ref{sec:pair} derives the critical pair amplitude. Sections~\ref{sec:exterior}--\ref{sec:pins} keep a local disconnection event when estimating distant encounters. This makes the error small relative to the contribution we seek and proves~\eqref{eq:star}. Section~\ref{sec:shape} proves the shape comparison directly. The triangle integral is classical~\cite{DT}, and the tetrahedral value agrees in magnitude with the first-order Wilson--Fisher correction in $4-\epsilon$ dimensions normalized by the Wick sum~\cite[(4.7)]{BDH}.

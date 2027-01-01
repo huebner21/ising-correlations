@@ -1,0 +1,71 @@
+\section{Subcritical inputs and current conventions}\label{sec:input}
+
+Write $|y|$ for the maximum norm, $B_r=\{y:|y|\le r\}$ for a lattice box and $|y|_2$ for the Euclidean norm. For $t>0$ put
+\[
+ T=\log(1/t),\quad x=\chi_t=\sum_yG_t(y),\quad B=B(t)=\sum_y G_t(y)^2,\quad
+ g=x^{-4}\sum_{a,b,c}I_t(0,a,b,c).
+\]
+We use $x$ to parametrize temperature. In the normalization of \texttt{IsingLattice.main}~\cite{Zcode}, the inputs from~\cite[Propositions~14.2, 16.2, 16.5 and Theorem~17.1]{Z} as $t\downarrow0$ are
+\begin{equation}\label{eq:scalar}
+ \frac{\sum_y y_1^2G_t(y)}{x^2}\to D,\qquad
+ x\sim C_\chi t^{-1}T^{1/3},\qquad
+ \frac BT\to b=\frac{1}{4\pi^2D^2},\qquad Bg\to\frac13 ,
+\end{equation}
+where $D,C_\chi>0$. Here $g$ uses the half deficit. We also need spatial estimates.
+
+\begin{lemma}[Pair bounds]\label{lem:pair}
+Uniformly up to criticality,
+\[
+ 0\le G_t(y)\le C(1+|y|)^{-2},\qquad
+ |G_t(y+u)-G_t(y)|\le C|u|\,|y|^{-3}\quad (1\le 4|u|\le |y|).
+\]
+\end{lemma}
+\begin{proof}
+These are the pointwise infrared bound and the difference estimate in~\cite[Section~2, in particular (2.12)]{Z}. The latter uses coordinate reflections to bound a unit difference by the axial one at a comparable radius. The estimates pass to $t=0$ since the free correlation is the increasing limit of the finite-box correlations, and the two increasing limits in box size and inverse temperature commute.
+\end{proof}
+
+A current on a graph $\mathcal D'$ assigns counts $n_f\ge0$ to bonds of strength $J_f\ge0$. Sources are the odd-degree vertices, counting multiplicity. For prescribed sources give each current mass
+$\prod_f(J_f^{n_f}/n_f!)/Z_{\mathcal D'}$, where $Z_{\mathcal D'}$ sums the numerator over sourceless currents. Total mass for sources $p,y$ is $G_{\mathcal D'}(p,y)$. Repetitions cancel, but a deleted endpoint gives zero mass. Paths use occupied bonds. To switch two currents, interchange colors of labeled copies along a path chosen from their sum alone. This preserves weight and makes the switch reversible~\cite[Lemma~3.3, (3.6)]{ADC}.
+
+We work first in finite free boxes. For fixed $t$, prescribing finitely many counts leaves a correlation on the remaining graph and a partition function ratio. Both converge by free exhaustion, the latter by integrating bounded bond correlations.
+
+\begin{lemma}[Monotonicity]\label{lem:mon}
+For any four labels, increasing ferromagnetic strengths makes $I$ nondecreasing. Deleting vertices can only decrease $I$.
+\end{lemma}
+\begin{proof}
+This is the fourth-order case of the Ursell inequality of Camia, Jiang and Newman with its correction~\cite{CJN,CJNe}. See also the direct proof in~\cite[Proposition~3.4]{Z}. Isolate deleted sites first, then use nonnegativity if a label is removed. The finite inequalities pass to free limits.
+\end{proof}
+
+An \emph{arm} $\mathcal W_{\mathcal D'}^{p h_Y}$ sums the mass for sources $p,y$ over $y$ with weight $h_Y(y)$. We use either $h=1/x$ or $\mathbf1_{\{y=y_*\}}/G_t(y_*)$ with $G_t(y_*)\ge c|y_*|^{-2}$ and $|y_*|\ge t^{-1/2}T^{-9}$. Keep these weights fixed under changes of couplings. Set
+\[
+ H=T^\lambda,\qquad R_i=\lfloor\exp(T/2-iH)\rfloor,\qquad 0<\lambda\le 1/100.
+\]
+Only fixed positive offsets $i$ are used. Every smaller radius $m$ and larger radius $R$ at distinct offsets have $\log(R/m)\asymp T^\lambda$. Write $E$ for any error of size $O_M(T^{-M})$ for every fixed $M$, with constants allowed to depend on the offsets. Denote the edges inside $B_m$ by $\mathcal I_m$ and those with both ends outside $B_R$ by $\mathcal O_R$.
+
+\begin{lemma}[Transmission, {\cite[Theorem~6.2]{Z}}]\label{lem:ann}
+Reduce strengths arbitrarily inside $B_m$ and outside $B_R$ to obtain ${\mathcal D}'$, and call the graphs with just the inner or just the outer changes ${\mathcal D}_-$ and ${\mathcal D}_+$ respectively. For $p,a\in B_m$,
+\[
+ \mathcal W_{{\mathcal D}'}^{p h_Y}\big|_{\mathcal I_m,\mathcal O_R}
+ =\mathcal W_{{\mathcal D}_-}^{p h}\big|_{\mathcal I_m}\otimes
+   \mathcal W_{{\mathcal D}_+}^{a h_Y}\big|_{\mathcal O_R}+O_{\rm TV}(E).
+\]
+The total variation error is absolute. The exterior observation may retain the terminal label at its actual site. See also \texttt{Grid.paper\_gap}~\cite{Zcode}.
+\end{lemma}
+\begin{proof}
+In~\cite[(6.4)]{Z}, $\log R\sim T/2$, the logarithmic gap is at least a constant times $(\log R)^\lambda$, and $R$ is below $t^{-1/2}T^{-4}$ eventually. The stated error is bounded by $C\exp(-cT^{\lambda/4})$. The change of exterior root is allowed since $\log(R/(1+|a|))$ is at least a fixed proportion of the gap. The hypotheses on fixed terminals are stronger than the lower bound required there. The inner factor uses the uniform terminal in both cases.
+\end{proof}
+
+\begin{lemma}[Localization and separated changes]\label{lem:loc}
+On any common graph obtained by reducing strengths, the following statements hold at radii $m<R$ of distinct fixed offsets for starts in $B_{m/2}$.
+\begin{enumerate}
+\item In a single arm, membership in the start component for all sites of $B_m$ can be read using paths inside $B_R$ except for mass $E$. The same holds for a sum with an independent sourceless current or a second arm from the same start.
+\item In the sum of two arms, except for mass $E$, every component restricted to the annulus $[m,R]$ that meets both levels $2m$ and $R/2$ touches at least one of the two full single-current source components. In one color the analogous crossing belongs to its own source component, up to the same error.
+\item For a nonnegative test of edge counts, reducing strengths a fixed logarithmic gap away increases its unnormalized arm mass by at most a factor $1+O(E)$. Here the test and the reductions lie on opposite sides of such an annulus. The test may also be supported both inside and outside, with changes between the two supports separated from each by such a gap.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first part discard labels in $B_{4R}$, of mass $O(R^2/x)=E$ by Lemma~\ref{lem:pair} for $h$ and absent for a fixed label. The full terminal mass from any point of $B_{2R}$ is bounded by the pair bounds and the fixed-label hypothesis. Apply~\cite[Corollary~5.4]{Z}. Its error is a logarithmic factor times $(m/R)^{1/2}$. The second assertion follows from~\cite[Lemma~5.3]{Z}, whose bound on the number of exceptional components is a logarithmic factor times $(m/R)^2$ times the unrestricted arm masses. For a single color expose the source component and add a sourceless copy on its complement. One may use an intermediate annulus for a crossing of the entire gap.
+
+For the last assertion use~\cite[(6.1) and Lemma~6.1]{Z}. For observed edges $U$ and changed edges $V$ the cost is bounded by
+$Z_{{\mathcal D}'}Z_{{\mathcal D}'-U-V}/(Z_{{\mathcal D}'-U}Z_{{\mathcal D}'-V})$ on the graph before the changes. This follows by fixing the observed counts, then using Griffiths monotonicity on the residual source correlation. The ratio is at most $1+O(E)$ by the annulus estimate. Split $U$ into the inner and outer sets and telescope the ratio to cover two supports. These bounds are uniform over previous reductions. The one-bond margins of deleted vertices are absorbed by the gaps.
+\end{proof}

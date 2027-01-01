@@ -1,0 +1,73 @@
+\section{The global maximum and the effect of changes in shape}\label{sec:shape}
+
+Inversion turns the normalized integral into an average of weighted harmonic means.
+
+\subsection{From four points to three positive numbers}
+
+Translate $x_4$ to zero and invert by $v\mapsto v/|v|_2^2$. The Jacobian $|v|_2^{-8}$ cancels the four factors of $|v|_2^2$. The integral and $S$ share a factor $\prod_{i=1}^3|x_i|_2^{-2}$. The remaining triangle has vertices $z_i=x_i/|x_i|_2^2$ and inverse squared sides given, up to permutation, by $Y_i\prod_{j=1}^3|x_j|_2^2$.
+
+For $u_1,u_2>0$, $u_3=1-u_1-u_2>0$, put $a_i=u_j u_k$ for $\{i,j,k\}=\{1,2,3\}$ and $M=\sum_i a_i$. Denote this simplex by $\Delta$ and use $du=du_1\,du_2$. We claim that
+\begin{equation}\label{eq:simplex}
+  \mathcal C=\frac1{3S}\int_\Delta\frac{du}{\sum_i a_i/Y_i}.
+\end{equation}
+Indeed, write each of the three inverse squares as $\int_0^\infty \exp(-s_i|v-z_i|_2^2)\,ds_i$ and put $s_i=\tau u_i$. Tonelli's theorem applies. Completing the square gives the Gaussian integral
+\[
+  \frac{\pi^2}{\tau^2}
+  \exp\left(-\tau\sum_{j<k}u_j u_k|z_j-z_k|_2^2\right).
+\]
+The Jacobian is $\tau^2$. Integrating over $\tau$ and using the common factor above proves~\eqref{eq:simplex}. The formula extends to arbitrary positive $Y_i$ because $1/M$ is integrable. Near a vertex it grows at most as the reciprocal of the distance to that vertex.
+
+\subsection{A two-sided inequality}
+
+\begin{proof}[Proof of maximality and \eqref{eq:stab}]
+Let $w_i=a_i/M$, $h=(\sum_iw_i/Y_i)^{-1}$ and $m=\sum_iw_iY_i$. Permutation symmetry gives
+\[
+  \mathcal C_{\rm eq}-\mathcal C
+    =\frac1{3S}\int_\Delta\frac{m-h}{M}\,du,
+ \qquad \mathcal C_{\rm eq}=\frac19\int_\Delta\frac{du}{M}.
+\]
+The two least-squares identities
+\[
+ m-h=\min_{r\in\R}\sum_i w_i\frac{(Y_i-r)^2}{Y_i},
+ \qquad
+ \sum_{i<j} w_i w_j(Y_i-Y_j)^2=\min_{r\in\R}\sum_iw_i(Y_i-r)^2
+\]
+follow by completing the square, with minimizers $h$ and $m$ respectively. Bounding each denominator $Y_i$ by the largest or smallest one reduces both sides of the comparison to a single integral.
+
+For each $i\ne j$ the integral $\int_\Delta a_i a_j M^{-3}\,du$ is the same. Their sum over the three unordered pairs is
+\[
+ \int_\Delta \frac{u_1u_2u_3}{M^3}\,du=\frac12.
+\]
+To see this, map the simplex to itself by $u_i\mapsto (1/u_i)/\sum_j(1/u_j)=a_i/M$. This is an involution. In coordinates $\log(u_1/u_3),\log(u_2/u_3)$ it is negation, and the area element in these coordinates is $u_1u_2u_3$ times Lebesgue measure. Thus its absolute Jacobian in simplex coordinates is $\prod_i(a_i/M)/\prod_i u_i=u_1u_2u_3/M^3$. Its integral is the area of $\Delta$.
+
+Each of the three integrals is therefore $1/6$. Substitution gives~\eqref{eq:stab} with $\mathcal C_*=\mathcal C_{\rm eq}$. Equality at the maximum occurs precisely when all three opposite products agree. After inversion this says exactly that the three finite points form an equilateral triangle. The same inversion at a vertex of a regular tetrahedron gives an equilateral triangle, and any two such triangles are related by a similarity. Inverting back proves the conformal characterization in Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection{The value at the maximum}
+
+\begin{proof}[Proof of \eqref{eq:max}]
+The symmetric triangle value is known~\cite[(45)]{DT}. To check the normalization, in $\mathcal C_{\rm eq}$ put $u_1=st$, $u_2=(1-s)t$. The Jacobian $t$ cancels the factor $t$ in $M=t[1-(1-s+s^2)t]$. Integrating in $t$ and using $s\leftrightarrow1-s$ gives
+\[
+ \mathcal C_*=\frac{2}{9}\int_0^1\frac{-\log s}{1-s+s^2}\,ds
+ =\frac4{9\sqrt3}\sum_{k\ge1}\frac{\sin(k\pi/3)}{k^2}.
+\]
+The coefficients of $s^{k-1}$ in the reciprocal denominator are $2\sin(k\pi/3)/\sqrt3$. Their boundedness and $\int_0^1(-\log s)s^{k-1}\,ds=1/k^2$ justify termwise integration. For a rational check of the decimal, expand in $s(1-s)\le1/4$ instead. With $H_m=\sum_{j=1}^m1/j$, differentiation of the beta integral gives
+\[
+ 0<\mathcal C_*-\frac29\sum_{k=0}^{N-1}
+ \frac{H_{2k+1}-H_k}{(2k+1)\binom{2k}{k}}
+ \le\frac8{27}\,4^{-N}.
+\]
+At $N=100$ the two rational endpoints agree through 56 places after the decimal point. This completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\newpage
+\section{What the correction measures}
+
+Under Theorem~\ref{thm:main}'s lattice hypotheses the Gaussian prediction overestimates the four-spin correlation. The model-dependent amplitude cancels, leaving a slow logarithmic decay with a measurable dependence on shape.
+
+The square in Figure~\ref{fig:geometry} provides a simple check. For unit side length the three parameters are $1,1,1/4$ in some order. Take the exceptional index to be 2. In~\eqref{eq:simplex} put $t=u_1+u_3$ and $w=u_1-u_3$. The reciprocal denominator is $1/(t-w^2)$ and the Jacobian is $1/2$. Integrating in $t$ first gives
+\[
+  \mathcal C_{\rm square}=\frac4{27}\int_0^1\log\frac{1-w^2}{w-w^2}\,dw
+    =\frac{8\log 2}{27}.
+\]
+Thus the leading relative deficit at a regular tetrahedron is about $27\%$ larger than at a square. For any two separated limiting shapes with different coefficients, the larger coefficient eventually gives the smaller $Q_L$. The theorem supplies no crossover scale or exact optimizer at finite $L$, and it does not cover colliding rescaled points.

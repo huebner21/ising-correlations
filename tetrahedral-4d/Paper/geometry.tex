@@ -1,0 +1,39 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,pt/.style={circle,fill=ink,inner sep=1.95pt},line width=1.2pt,line cap=round]
+\begin{scope}[xshift=-5.0cm]
+\coordinate (a) at (-1.71,0.35); \coordinate (b) at (1.65,0.78);
+\coordinate (c) at (0.25,-0.65); \coordinate (d) at (-0.32,1.73);
+\fill[sea!5] (a)--(c)--(d)--cycle;
+\fill[blue!6] (b)--(c)--(d)--cycle;
+\draw[sea,densely dashed] (a)--(b);
+\draw[blue] (a)--(c) (b)--(d);
+\draw[copper] (a)--(d) (b)--(c);
+\draw[sea] (c)--(d);
+\foreach \p in {a,b,c,d}\node[pt] at (\p) {};
+\node[below,font=\small\bfseries] at (0,-.8) {Regular tetrahedron};
+\node[below,font=\small,text=sea] at (0,-1.23) {$0.260434\ldots$};
+\end{scope}
+\begin{scope}
+\coordinate (e) at (0,.15);\coordinate (f) at (0,1.75);
+\coordinate (g) at (-1.38564,-.65);\coordinate (h) at (1.38564,-.65);
+\draw[sea] (e)--(f) (g)--(h);
+\draw[blue] (e)--(g) (f)--(h);
+\draw[copper] (e)--(h) (f)--(g);
+\foreach \p in {e,f,g,h}\node[pt] at (\p) {};
+\node[below,font=\small\bfseries] at (0,-.8) {Triangle and center};
+\node[below,font=\small,text=sea] at (0,-1.23) {$0.260434\ldots$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\coordinate (j) at (-1.14,-.6);\coordinate (k) at (1.14,-.6);
+\coordinate (l) at (-1.14,1.68);\coordinate (m) at (1.14,1.68);
+\draw[blue] (j)--(l) (k)--(m);
+\draw[copper] (j)--(k) (l)--(m);
+\draw[sea] (j)--(m) (k)--(l);
+\foreach \p in {j,k,l,m}\node[pt] at (\p) {};
+\node[below,font=\small\bfseries] at (0,-.8) {Square};
+\node[below,font=\small,text=sea] at (0,-1.23) {$0.205376\ldots$};
+\end{scope}
+\end{tikzpicture}
+\caption{Each color pairs opposite edges. Their length products agree for the regular tetrahedron and for an equilateral triangle with its center. In a square the diagonal product is twice either side product. The numbers give the coefficient in~\eqref{eq:star}.}\label{fig:geometry}
+\end{figure}

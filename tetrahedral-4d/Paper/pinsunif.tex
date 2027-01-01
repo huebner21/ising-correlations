@@ -1,0 +1,127 @@
+\section{Exterior connections}\label{sec:exterior}
+
+For uniform weights $h$ there is no restriction on the terminals. For prescribed terminals $\mathbf y=(y_1,\ldots,y_4)$ use the weights of Section~\ref{sec:input} and require
+\begin{equation}\label{eq:band}
+ \begin{gathered}
+ t^{-1/2}T^{-9}\le |y_j|\le t^{-1/2}T^9,\qquad
+ |y_j-y_k|\ge t^{-1/2}T^{-9}\quad(j\ne k),\\
+ G_t(y_j)\ge c|y_j|^{-2}.
+ \end{gathered}
+\end{equation}
+Write $G=G_t$. On the full graph an arm from $p\in B_{R_i}$ has mass one for $h$. For $\mathbf y$, Lemma~\ref{lem:pair} gives
+\begin{equation}\label{eq:move}
+ \frac{G(y_j-p)}{G(y_j)}=1+O(R_i/|y_j|)=1+E
+\end{equation}
+even though the normalizing denominator stays fixed at the origin. We normalize to probabilities on the full graph at this cost. On reduced graphs we keep the original weights. A coincident terminal and start give empty boundary with the start still marked.
+
+A \emph{supplemented} arm includes an independent sourceless current. Its component is the component of its start in the sum. For two arms write $\mathcal W$ for their joint mass, $A_s$ for disconnection of the starts in the sum inside $B_s$, and $A_\infty$ for global disconnection.
+
+\begin{lemma}\label{lem:displaced}
+There exists $\delta>0$ such that, for
+$0<\lambda<\min(1/100,\delta/2)$ and $a=R_k e_2$, $\bar a=-a$,
+two independent supplemented arms on the full graph, starting at
+$a,\bar a$ and having different arm indices, satisfy
+\begin{equation}\label{eq:disp}
+ \Pr(\text{their components meet})=O_k(T^{-\delta/2}).
+\end{equation}
+This holds for either choice of weights. The same bound holds for
+connection of the starts in the sum of two unsupplemented arms,
+and for intersection of two independent components each generated
+by two arms from a common start, one pair at $a$ and one at $\bar a$,
+using four different arm indices.
+\end{lemma}
+
+\begin{proof}
+Let $r=\lfloor t^{-1/8}\rfloor$. For four fixed endpoints separated by more than $2r$, let $N$ count the common sites of two supplemented components. The intersection estimate of~\cite[Proposition~6.1 and Lemma~4.2]{ADC}, in the form~\cite[Proposition~6.2, (6.9)--(6.10)]{PTriv}, gives
+\[
+ \Pr(N>0)\le CT^{-\delta}\mathbb E N
+\]
+for some $\delta>0$. We detail the scales because a bound only on the spin cumulant would not suffice.
+
+First, the sharp length of~\cite{PTriv} exceeds $r$. Otherwise a set of diameter at most $2r$ with exit sum less than $1/2$ gives $x\le(4r+1)^4+x/2$ by summing Simon--Lieb, contradicting~\eqref{eq:scalar}. The axial exponential length $\xi$ in~\cite[(1.19)]{ADC} also exceeds $r$. Axial supermultiplicativity and coordinate monotonicity give $G(v)\le e^{-|v|/\xi}$, so $x\le C(1+\xi)^4$.
+
+Next $\sum_{B_{r-1}}G_t^2\ge c_1 T$. Indeed $G_t\ge G_s$ for $s=t^{1/5}$, the bubble at $s$ is asymptotic to $bT/5$, and its tail is $O(\chi_s/r^2)=o(1)$ by Lemma~\ref{lem:pair}. Thus the bubble scales of~\cite[(6.1)--(6.3)]{ADC} give $K=\max\{j:\ell_j<r\}-1\ge c_2\log T$, leaving $\ell_{K+1}$ available. The bubble at $r-1$ is at most a fixed multiple of that at $\ell_{K+1}$.
+
+Explicitly, switching at a common site gives four arms there without changing either sum. The cited covering and clustering estimates give $\Pr(0<N<2^{\delta_0 K/5})\le2^{-\delta_0 K}\mathbb E N$ for some $\delta_0>0$. Count annuli $1,\ldots,K$, decreasing $\delta_0$ to absorb one initial annulus. Markov's inequality above this threshold proves the stated saving.
+
+For $h$, separation fails with probability $O(r^2/x)=E$ by the pair bound on balls of radius $2r$. On the remaining event, use the unrestricted first moment. Switching at a visit gives
+\[
+ \mathbb E N=\sum_v G(v-a)G(v-\bar a)=O_k(1+H+\log T).
+\]
+Each ball of radius $R_k$ about a start and each subsequent dyadic shell up to $2\sqrt{x}$ cost $O(1)$. Beyond this, bound one factor by $C/x$ and sum the other.
+
+For $\mathbf y$ the required separation is automatic. The visit probability
+on the first arm is
+\[
+ \frac{G(v-a)G(v-y_j)}{G(y_j-a)}
+ \le C\big((1+|v-a|)^{-2}+(1+|v-y_j|)^{-2}\big)
+\]
+by \eqref{eq:band}, \eqref{eq:move} and the triangle inequality.
+Multiply by the analogous bound for the other arm. Within radius
+$10F$, $F=t^{-1/2}T^9$, each product has poles at distance
+$d\ge R_k$. The two balls of radius $d/2$ cost $O(1)$, and
+the remaining shells cost $O(1+\log(10F/d))$. Farther out use
+$CF^2|v|^{-4}$ for each visit probability, with total product sum
+$O(1)$. This gives the same bound on $\mathbb E N$ and proves
+\eqref{eq:disp} with the stated choice of $\lambda$.
+
+We record two component identities to justify the other assertions.
+For specified pairs $pq$ and $uv$ in a graph ${\mathcal D}$, the mass of
+connection of their starts, before terminal weights, is
+\begin{equation}\label{eq:loss}
+ I_{\mathcal D}(p,q,u,v)=
+ \int \big(G_{\mathcal D}(u,v)-G_{{\mathcal D}-C}(u,v)\big)\,d\mathcal W_{\mathcal D}^{pq,\emptyset}(C),
+\end{equation}
+where $C$ is the supplemented $pq$ component. Indeed, switching
+identifies the connection mass with the half deficit. On disconnection,
+exposing the first component leaves the second correlation on its
+complement, which gives \eqref{eq:loss} by subtraction
+\cite[(3.13)]{Z}.
+
+For a finite target $S$, expose the components meeting $S$ in a double sourceless current and call the remainder $\mathcal D'$. Let $m_j,m'_j$ be the masses of arm $j$ on $\mathcal D,\mathcal D'$ respectively. Summing residual currents, avoidance of $S$ by both start components has mass $\mathbb E(m'_1m'_2)$ and avoidance by a supplemented arm has mass $\mathbb E m'_1$. Since $\mathcal D'\subset\mathcal D-S$, the supplemented hit mass bounds the loss upon deleting $S$. With~\eqref{eq:loss} this proves the unsupplemented assertion. Also
+\[
+ m_1m_2-m'_1m'_2\le m_2(m_1-m'_1)+m_1(m_2-m'_2).
+\]
+For a common start this bounds a hit of any independent target by
+the sum of the two supplemented hit probabilities after normalization.
+Apply this once to each pair and use \eqref{eq:disp}.
+
+For free exhaustion at fixed $t$, a supplemented arm $pq$ visits $v$ with mass $G_{\mathcal D}(p,v)G_{\mathcal D}(v,q)$ before weighting. Its full-graph majorant is summable in $v$, also after summing $q$ with weight $1/x$. The preceding inequality with $S=\{v\}$ gives tightness of both start components. Since the labels also have summable bounds, one may restrict to finite sets before taking limits. This covers random finite sets of holes as well.
+\end{proof}
+
+\begin{lemma}\label{lem:detector}
+Let $m<l<M<R$ have distinct fixed offsets and the starts be in
+$B_{m/2}$. Let $O$ require a crossing from $m$ to $l$ in each
+color and a path in their sum joining the two crossings, all on
+vertices of radius at least $m$. Under either weighting, on any
+common reduced graph,
+\begin{equation}\label{eq:detector}
+ \mathcal W(A_\infty\cap O)+
+ \mathcal W((A_R\setminus A_\infty)\setminus O)=E .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the argument of \cite[Lemma~13.2]{Z} to specify its use
+with fixed terminals. Labels in $B_{4R}$ have mass $O(R^2/x)=E$
+for $h$ and are absent for $\mathbf y$. By Lemma~\ref{lem:loc}, each
+single-color crossing belongs to its source component except for
+mass $E$. This proves the first bound.
+
+For the second, consider a segment in the sum from $m$ to $R$
+staying between these radii. Its crossing of the middle annulus
+from $2l$ to $M/2$ lies in a component of the sum restricted to
+$[l,M]$ meeting a single-color source component, except for mass $E$.
+By Lemma~\ref{lem:loc} the contact connects in that color to its
+root inside $B_R$. Stopping this connection at its first hit of
+$m$ supplies a crossing joined to the segment in the exterior.
+On $A_R$ the root thus assigned to the segment is unique. The
+exceptions just excluded concern the entire annulus and all contacts.
+
+On $A_R\setminus A_\infty$, take a connecting path. List its excursions
+outside $B_{m-1}$ reaching radius $R$. Give each excursion the two
+root labels obtained by following it from either end to radius $R$.
+Successive excursions have matching adjacent labels because the
+intervening path lies in $B_R$. The initial and final labels differ,
+so some excursion has unequal labels. It witnesses $O$.
+\end{proof}

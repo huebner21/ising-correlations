@@ -1,6 +1,6 @@
 # Licensing
 
-Copyright © 2026 K. Hübner.
+Copyright © 2026–2027 K. Hübner.
 
 The manuscript, LaTeX source, PDF, original figures, original explanatory documentation and original numerical results are licensed under [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt).
 

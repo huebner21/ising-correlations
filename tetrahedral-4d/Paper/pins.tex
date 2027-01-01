@@ -1,0 +1,226 @@
+\section{From the integrated response to four specified sites}\label{sec:pins}
+
+Deleting the first current component changes the correlation of the other pair. Mark the site responsible for each increment of this change. We will show that after removing the four pair factors at a mark, the remaining coefficient is asymptotic to $g$.
+
+\subsection{The charge at a site}
+
+Use $\rho=\mathbf y$ or $h$, allowing arbitrary prescribed sites in this subsection.
+Let $P$ be the component of zero in the sum of two independent
+arms from zero with labels $1,2$ on the full graph. Write
+$P_-=\{v\in P:v<_{\rm lex}0\}$. In ${\mathcal D}_\infty$ delete $P_-$ and
+in ${\mathcal D}_i$ delete just $P_-\cap B_{R_i}$. In either graph set all
+surviving bonds at zero to strength $u\in[0,\beta_c-t]$.
+
+On a graph ${\mathcal D}$ so obtained let $J_{\mathcal D}^s(p,q)$ be the mass of $A_s$
+for independent arms with labels $3,4$ starting at $p,q$ respectively.
+We call these the contact arms. A missing start gives zero. Define
+\[
+ \mathcal J_\rho({\mathcal D},s)=\mathbb E_\rho
+ \int_0^{\beta_c-t}\sum_{e\sim 0}
+       \big(J_{\mathcal D}^s(0,e)+J_{\mathcal D}^s(e,0)\big)\,du ,
+\]
+where the expectation is over $P$. Set
+\[
+ \Gamma(\rho)=\mathcal J_\rho({\mathcal D}_\infty,\infty),\qquad
+ w_i(\rho)=\mathcal J_\rho({\mathcal D}_i,R_{i+10}),\qquad w_i=w_i(h).
+\]
+These quantities are bounded uniformly even for arbitrary fixed
+terminals outside \eqref{eq:band}, since
+$G(y-e)/G(y)\le 1/G(e)$ by Griffiths' inequality and $G(e)$ is
+bounded away from zero.
+
+\begin{lemma}\label{lem:charge}
+For distinct sites $X_1,\ldots,X_4$ and $\mathbf y(z)=(X_j-z)_{j=1}^4$,
+\begin{equation}\label{eq:charge}
+ I_t(X)=\sum_z\Gamma(\mathbf y(z))\prod_{j=1}^4G_t(X_j-z),
+ \qquad g=x^{-2}+\Gamma(h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Following \cite[\S\S 10.1, 12.1]{Z}, telescope the loss of the
+second correlation in \eqref{eq:loss} by deleting the sites of
+the first component in lexicographic order. At a site $z$ of that
+component switch the visit, producing two arms from $z$ to $X_1,X_2$
+with the component unchanged. Translate $z$ to zero. The earlier
+holes are exactly $P_-$. The loss due to deleting zero is obtained
+by restoring its incident bonds from strength zero, with the
+additional contribution $\mathbf 1_{\{X_3=X_4=z\}}$ from the
+isolated site. Indeed the derivative of the second correlation
+with respect to bond $0e$ is the sum of the two disconnected
+assignments. This follows by subtracting the half deficit from
+each of the two cross products, which gives the bond covariance
+upon addition. The isolated contribution vanishes for distinct
+sites. Extracting the four full correlations gives the first identity.
+
+For the second, fix $X_1=0$ and sum the other three sites with
+the overall factor $x^{-4}$. The change of variables
+$(z,X_2,X_3,X_4)\mapsto(-z,X_2-z,X_3-z,X_4-z)$ is bijective.
+Thus all four translated labels have weight $1/x$. The isolated
+contribution fixes the last two labels to zero and gives $x^{-2}$.
+All sums of charges are nonnegative, and the exhaustion argument
+in Lemma~\ref{lem:displaced} applies at fixed $t$.
+\end{proof}
+
+\subsection{Comparison with the uniform weights}
+
+Disconnected paths may rejoin outside the box, and distant holes may affect the charge inside. Since $g$ is of order $1/T$, a small probability alone need not suffice. Retaining disconnection in a smaller box gives the crucial factor $w_{i+40}$ in~\eqref{eq:hard}.
+
+\begin{proposition}\label{prop:charge}
+Uniformly over \eqref{eq:band}, $\Gamma(\mathbf y)/g\to1$ as $t\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+Fix $\lambda$ as in Lemma~\ref{lem:displaced}. For each fixed $i\ge100$
+we will prove
+\begin{align}
+ w_i(\mathbf y)&=w_i+E,\qquad \Gamma(\rho)\le w_i(\rho)+E,
+       \label{eq:easy}\\
+ w_i(\rho)-\Gamma(\rho)&\le C_i T^{-\delta/2} w_{i+40}+E .
+       \label{eq:hard}
+\end{align}
+We work uniformly in the strength at zero, surviving neighbor and assignment. Offset pairs in Lemma~\ref{lem:ann} list inner then outer radii. Larger offsets mean smaller radii. Independence and bounded masses allow successive applications to several arms.
+
+For the equality in \eqref{eq:easy}, fix $P$ and apply the lemma
+at $(i-1,i-3)$ to the two arms in $J$, with exterior root zero.
+The exterior masses are exactly one, leaving uniform weights in
+the inner test. Read $P\cap B_{R_i}$ by paths inside $B_{R_{i-4}}$,
+at cost $E$ by Lemma~\ref{lem:loc}. Apply Lemma~\ref{lem:ann}
+to the arms generating $P$ at $(i-5,i-8)$ with exterior root zero,
+and undo localization with the uniform weights. For the upper bound
+relax global disconnection to $A_{R_{i+10}}$ and restore holes
+beyond $R_i$. The distant change estimate in Lemma~\ref{lem:loc}
+costs a multiplier $1+E$ on each arm for this nonnegative test.
+
+For~\eqref{eq:hard} first extend disconnection to the entire graph $\mathcal D_i$, then pass to $\mathcal D_\infty$. In both errors retain $A_{r_{50}}$, writing $r_j=R_{i+j}$.
+
+\emph{The two exterior tests.}
+For the first cost, by Lemma~\ref{lem:detector} we may require $O$
+with $(m,l,M,R)=(r_{13},r_{12},r_{11},r_{10})$ up to error $E$.
+For the second, it suffices to count global disconnections in ${\mathcal D}_i$
+where at least one start component hits $P$ beyond $r_0$. Indeed,
+fix both disjoint components with their counts and labels. For their
+union $C$, the remaining factor is $(Z_{{\mathcal D}_i-C}/Z_{{\mathcal D}_i})^2$, with
+$Z$ the sourceless current partition function. Further deletions
+missing $C$ only increase this factor. The derivative of
+$\log(Z_{\mathcal D}/Z_{{\mathcal D}-C})$ in any coupling is nonnegative by Griffiths'
+inequality, and the internal counts are unchanged. Thus for the
+second cost we may require just a path in the contact sum from
+$r_{13}$ to $P\setminus B_{r_0}$ staying at radius at least $r_{13}$,
+by taking the last exit before the hit.
+
+\emph{Separating the tests.}
+With $P$ fixed, restore only those holes with
+$r_{40}<|v|\le r_{16}$. The changed bonds are separated from both
+observed edge sets, inside $r_{50}$ and outside $r_{13}$. Hence
+Lemma~\ref{lem:loc} costs a multiplier $1+E$ per arm. Restoring
+all holes out to $r_0$ here would change edges read by the
+exterior test. The retained outer holes are
+\[
+ H_P=P_-\cap\{v:r_{16}<|v|\le r_0\}.
+\]
+Apply Lemma~\ref{lem:ann} to the contact arms at $(i+39,i+17)$.
+The inner factor $F(P)$ is the mass of $A_{r_{50}}$ with uniform
+weights on ${\mathcal D}_{i+40}$ for this strength and assignment. It includes
+survival of $e$. The exterior factor is on the full graph minus
+$H_P$. Put $a=r_{42}e_2$, $\bar a=-a$. Both are inside the inner
+cutoff and their mutual distance is of order $R_{i+42}$.
+
+\emph{Loss from extending disconnection.}
+Choose exterior roots $a,\bar a$. On the exterior graph the mass
+of $O$ is at most that of global connection plus $E$ by
+\eqref{eq:detector}. For fixed surviving endpoints the latter mass
+before weighting is the half deficit. By Lemma~\ref{lem:mon} it is
+bounded by its full-graph value. Missing endpoints contribute
+zero. Thus the exterior factor is $O_i(T^{-\delta/2})$ by
+\eqref{eq:move} and Lemma~\ref{lem:displaced}.
+
+\emph{Loss from further deletions.}
+Choose both exterior roots at $a$. A witnessing contact path
+outside the component of $a$ would give a neutral crossing between
+$r_{13}$ and $r_0$, costing $E$. Enlarge the target to
+$S=P\setminus B_{r_{16}}$, which contains every vertex in $H_P$.
+For this target the hit mass on the graph missing $H_P$ is at most
+the full-graph hit mass. Indeed total mass decreases upon deletion.
+On avoidance of $S$, fix the entire component of $a$ in the full
+graph with its counts and both terminals. It misses all deleted
+vertices, so its mass increases by the partition ratio argument
+above. Subtract the avoidance masses. This comparison uses the
+inclusion $H_P\subset S$ and requires no association inequality
+for current counts.
+
+We now have an independent full-graph component at $a$ tested
+against $S$. Enlarge $S$ to the sites beyond $r_{16}$ connected
+in the sum generating $P$ to radius $r_{17}$ by paths staying at
+radius at least $r_{17}$. Every site of $S$ has such a path by
+last exit. This enlarged target uses only exterior counts of
+the first two arms. The inner factor $F(P)$ reads $P$ only up
+to $r_{40}$. Determine that part by paths inside $r_{35}$,
+at cost $E$. Apply Lemma~\ref{lem:ann} to the arms generating $P$
+at $(i+34,i+18)$ with both exterior roots at $\bar a$, then undo
+localization in the inner mean. An exterior path to the enlarged
+target off the component of $\bar a$ would give a neutral crossing
+from $r_{17}$ to $r_{16}$. By Lemma~\ref{lem:loc} this costs $E$.
+The remaining hit requires the two independent components at
+$a,\bar a$ to intersect. Again \eqref{eq:move} and
+Lemma~\ref{lem:displaced} bound the exterior factor by
+$O_i(T^{-\delta/2})$.
+
+For the first cost the same replacement of the arms generating
+$P$ applies with no exterior test and exterior roots zero. In both
+cases the inner expectation of $F(P)$, integrated and summed, is
+exactly $w_{i+40}$. This proves \eqref{eq:hard}.
+
+For $\rho=h$, \eqref{eq:charge}--\eqref{eq:hard} yield
+$g-E\le w_i\le g+C_iT^{-\delta/2} w_{i+40}+E$.
+Choose an integer $m>2/\delta$. On these $m$ steps use common bounds $d=CT^{-\delta/2}\le1$ for the multiplier and $\eta=O(T^{-2})$ for all errors. Iteration gives
+\[
+ w_i\le (1+md)(g+\eta)+d^m w_{i+40m}.
+\]
+The last term is $o(T^{-1})$. Since $g\sim1/(3bT)$, we get $w_i/g\to1$ at both $i$ and $i+40$. The same bounds now give
+$|\Gamma(\mathbf y)-g|\le |w_i-g|+d\,w_{i+40}+2\eta=o(g)$ uniformly.
+\end{proof}
+
+\subsection{The critical limit}
+
+\begin{proof}[Proof of \eqref{eq:star} in Theorem~\ref{thm:main}]
+Let $X_j/L\to x_j$ with the $x_j$ distinct, and take
+$n=\log L$, $t=L^{-2}n^{-10}$. Then $T=2n+10\log n$.
+The estimate $0\le G_0(y)-G_t(y)\le Ct(1+T)$ from the proof of Proposition~\ref{prop:pair} gives, with~\eqref{eq:pair},
+\[
+ G_t(y)=(A+o(1))|y|_2^{-2}\qquad
+       (L/n^2\le |y|\le Ln^2),
+\]
+since $t(1+T)L^2n^4=o(1)$. By Lemma~\ref{lem:mon} and Griffiths'
+inequality for the four-spin function,
+\[
+ 0\le I_0(X)-I_t(X)\le \tfrac12(W_0(X)-W_t(X))
+       \le C L^{-2}t(1+T)=o(L^{-4}/n).
+\]
+
+In \eqref{eq:charge}, marks with some $|X_j-z|<L/n^2$ contribute
+$O(L^{-6}(L/n^2)^2)$ by the uniform bound on $\Gamma$ and
+the infrared bound on the four legs. If some $|X_j-z|>Ln^2$ then
+all four distances are comparable, and dyadic shells contribute
+$O((Ln^2)^{-4})$ in total. Both errors are $o(L^{-4}/n)$.
+Every other mark satisfies \eqref{eq:band}, since
+$t^{-1/2}=Ln^5$ and the mutual separations are at least $cL$.
+There Proposition~\ref{prop:charge} applies uniformly.
+
+Using $ng\to1/(6b)$, the resulting Riemann sum gives
+\[
+ n L^4 I_0(X)\longrightarrow
+ \frac{A^4}{6b}\int_{\mathbb R^4}\prod_{j=1}^4 |x_j-v|_2^{-2}\,d^4v .
+\]
+Indeed, in the rescaled sum the regions within $\epsilon$ of a
+pole cost $O(\epsilon^2+L^{-2})$ and the tail beyond radius $M$
+costs $O(M^{-4})$, uniformly on compact sets of separated
+configurations. Away from these regions the kernels converge
+uniformly. Finally
+\[
+ L^4W_0(X)\longrightarrow
+ A^2\sum_{ij\mid kl}(|x_i-x_j|_2\,|x_k-x_l|_2)^{-2}.
+\]
+Since $1-Q_L=2I_0/W_0$ and $b=\pi^2 A^2$, division gives
+\eqref{eq:star}. The tail estimates give continuity off the diagonals, so subsequence extraction proves compact uniformity.
+\end{proof}
