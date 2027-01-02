@@ -2,6 +2,14 @@
 
 Research papers, formal proofs and reproducible calculations by [K. Hübner](https://orcid.org/0009-0001-6425-9527). Each paper has a directory and a versioned release.
 
+## Recovering the Lee–Yang edge from high-field coefficients of the cubic Ising model
+
+[Paper](lee-yang-edge/Paper/main.pdf) · [LaTeX](lee-yang-edge/Paper/main.tex) · [Lean 4](lee-yang-edge/Lean) · [Finite checks](lee-yang-edge/Checks) · [Release](https://github.com/huebner21/ising-correlations/releases/tag/lee-yang-edge-v1)
+
+How much high-field information is needed to locate the closest singularity in complex magnetic field? Comparing two orders at the same rank fraction cancels a magnetic factor and improves the recovery bound as the critical point approaches. The paper also proves uniqueness of the optimizing coupling for rank fractions above one third.
+
+[Reproduction instructions](lee-yang-edge/README.md) · [Proof scope and physical inputs](lee-yang-edge/Lean/README.md)
+
 ## The first non-Gaussian correction for four spins in the critical four-dimensional Ising model
 
 [Paper](tetrahedral-4d/Paper/main.pdf) · [LaTeX](tetrahedral-4d/Paper/main.tex) · [Lean 4](tetrahedral-4d/Lean) · [Arithmetic checks](tetrahedral-4d/Checks) · [Release](https://github.com/huebner21/ising-correlations/releases/tag/tetrahedral-4d-v1)

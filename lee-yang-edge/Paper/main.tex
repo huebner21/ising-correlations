@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\definecolor{copper}{HTML}{AC4B1E}
+\definecolor{blue}{HTML}{3655AB}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Recovering the Lee-Yang edge from high-field coefficients of the cubic Ising model},pdfauthor={K. Hübner},pdfsubject={Mathematical physics}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{7pt}{.6em}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Lee--Yang edge and the threshold rate}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\raggedbottom\allowdisplaybreaks[1]
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pc}{p_{\mathrm c}}
+\newcommand{\kc}{K_{\mathrm c}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\e}{\mathrm{e}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries Recovering the Lee--Yang edge from high-field\\coefficients of the cubic Ising model\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{6pt}
+\begin{abstract}
+For the simple-cubic Ising ferromagnet, we give quantitative bounds on how closely high-field coefficients locate the nearest singularity of the pressure in complex magnetic field. Its distance from zero, the Lee--Yang edge $\theta$, sets the radius of convergence of the zero-field expansion. Let $b_n$ be the cumulative probability in Wang's integer threshold construction at the rank corresponding to the chosen coupling. As the transition is approached from the disordered phase, $-n^{-1}\log b_n$ estimates $\theta^2$ with vanishing relative error precisely when $n\theta^2/\log n\to\infty$. The difference of logarithms $-n^{-1}\log(b_{2n}/b_n)$ cancels the leading magnetic factor. Its relative error is at most $C[\theta^{2/15}+\log(2+n\theta^2)/(n\theta^2)]$, so $n\theta^2\to\infty$ suffices. We obtain these bounds by controlling how fast the edge moves with the coupling, without assuming a scaling limit or a critical exponent. We also prove that Wang's variational formula selects a unique coupling for every rank fraction in $(1/3,1)$.
+\end{abstract}
+
+\section{What can a high-field coefficient tell us about zero field?}\label{intro}
+Consider the nearest-neighbour Ising ferromagnet on the simple cubic lattice $\Z^3$. For spins $\sigma_x=\pm1$ in a finite periodic box $\Lambda$, the partition function is
+\[
+ Z_\Lambda(K,h)=\sum_\sigma
+ \exp\left(K\sum_{\langle x,y\rangle}\sigma_x\sigma_y+h\sum_x\sigma_x\right).
+\]
+Each undirected bond occurs once. The dimensionless coupling $K$ increases as the temperature falls, and $h$ is the dimensionless magnetic field. We use the bond parameter $p=1-e^{-2K}$ and write $\pc=1-e^{-2\kc}$ for its value at the zero-field transition.
+
+In the disordered phase $0<p<\pc$, the pressure is analytic in a neighbourhood of $h=0$. How large is this neighbourhood? The Lee--Yang zeros lie on the imaginary field axis, modulo the period $i\pi$. Let $\theta(p)$ be the distance from zero to the support of their limiting distribution. This distance is the radius of the Taylor series of the pressure about zero field. It shrinks to zero at $\pc$ and stays zero in the ordered phase \cite{JN,Wang,Xgap}. We measure angles in $h=i\varphi$. An angle in the activity $e^{-2h}$ would be twice as large in absolute value.
+
+We study how this radius can be read from an expansion about the opposite limit, a large positive real field. Write $m(K,h)$ for the thermodynamic magnetization per site. For $h>0$ put
+\begin{equation}\label{field}
+ s=\sech^2 h,\qquad
+ \frac{m(K,h)}{\tanh h}=\sum_{n\ge0} A_n(p)s^n,\qquad
+ u=\frac{p}{1-p}.
+\end{equation}
+The Lee--Yang representation explains why this expansion can detect a singularity near zero. If $\varphi$ is a zero height drawn from the limiting zero distribution over one period, then \cite[(2.3)]{Wang}
+\[
+ A_n(p)=\E\big[(\cos^2\varphi)^n\big],\qquad
+ \lim_{n\to\infty} A_n(p)^{1/n}=\cos^2\theta(p).
+\]
+As $n$ increases, the zeros closest to the real axis dominate this moment. Our question is how much information survives if we do not even evaluate the whole moment. At order $n$, $A_n$ is a polynomial in $p$ determined by finite graphs. We will use a single entry of its coefficient array, or two entries at different orders.
+
+\newpage
+\subsection{Which entry to use}
+Following Hou \cite{Hou} and Wang \cite[Theorem 1.1]{Wang}, define for $n\ge1$
+\begin{equation}\label{row}
+ C_n(u)=4^n(1+u)^{6n}A_n\left(\frac u{1+u}\right),\qquad
+ b_{n,j}=\frac{[u^j]C_n(u)}{\binom{2n}{n}\binom{6n}{j}},
+ \qquad 0\le j\le 6n .
+\end{equation}
+The degree $6n$ reflects the six bonds at each site. The entries increase weakly from zero to one and are positive exactly when $j\ge n$. Wang therefore interprets them as the distribution function $b_{n,j}=\Pr(J_n\le j)$ of an integer threshold $J_n$. Equivalently, if $X_p$ counts successes in $6n$ independent trials of probability $p$ and is independent of $J_n$, then
+\begin{equation}\label{bin}
+ A_n(p)=c_n\,\E b_{n,X_p}=c_n\Pr(J_n\le X_p),
+ \qquad c_n=4^{-n}\binom{2n}{n}.
+\end{equation}
+For instance $A_1(p)=(1-(1-p)^6)/2$, so $J_1=1$ with probability one.
+
+At the grid point $q=j/(6n)$, the binomial mean is exactly $j$. Replacing the average in \eqref{bin} by the single entry at this mean suggests the estimator
+\begin{equation}\label{estimate}
+ \widehat\theta_{n,j}=\sqrt{-\frac1n\log b_{n,j}}.
+\end{equation}
+There are two sources of error. The average can be dominated by a rare upward fluctuation of $X_q$ if the entries there are much larger than $b_{n,j}$. Also, taking the logarithm retains a contribution from the small weight of zeros near the edge. We control the first effect by varying the coupling. To remove the second, we compare $b_{n,j}$ with $b_{2n,2j}$ at the same rank fraction. Throughout, logarithms are natural, $c,C$ are positive constants that may change from line to line and $a\lesssim b$ means $a\le Cb$.
+
+\begin{theorem}[Recovery from high-field coefficients]\label{single}
+For all sufficiently large $n$ and $q=j/(6n)$ sufficiently close to $\pc$ from below,
+\begin{equation}\label{uniform}
+ \left|\widehat\theta_{n,j}^{\,2}-\theta(q)^2\right|
+ \le C\left(\theta(q)^{2+2/15}+\frac{\log(2n)}n\right).
+\end{equation}
+Along any sequence of these grid points with $n\to\infty$ and $q\to\pc$ from below,
+\begin{equation}\label{iff}
+ \frac{\widehat\theta_{n,j}}{\theta(q)}\longrightarrow1
+ \quad\Longleftrightarrow\quad
+ \frac{n\theta(q)^2}{\log n}\longrightarrow\infty .
+\end{equation}
+At the same grid points, the two entries satisfy
+\begin{equation}\label{two}
+ \left|-\frac1n\log\frac{b_{2n,2j}}{b_{n,j}}-\theta(q)^2\right|
+ \le C\left(\theta(q)^{2+2/15}+\frac{\log(2+n\theta(q)^2)}n\right).
+\end{equation}
+Thus $n\theta(q)^2\to\infty$ suffices for the expression $-n^{-1}\log(b_{2n,2j}/b_{n,j})$ to recover $\theta(q)^2$ with vanishing relative error.
+\end{theorem}
+
+For both estimates the limit is joint in the coupling and the order. The ratio in \eqref{two} requires no independent estimate of the correlation length.
+
+\subsection{Why a different coupling enters}
+To separate the effect of finite order from that of the binomial average, put
+\[
+ G(p)=\sin^2\theta(p),\qquad Q(p)=-\log(1-G(p)),\qquad
+ D(q\Vert p)=q\log\frac qp+(1-q)\log\frac{1-q}{1-p}.
+\]
+Thus $Q(p)=-2\log\cos\theta(p)$ is the exponential decay rate of $A_n(p)$, and $D$ is the relative entropy of two Bernoulli laws. For $1/6<q<1$, Wang \cite[Theorem 1.2 and (1.8)]{Wang} proved
+\begin{equation}\label{rate}
+ I(q)=\lim_{n\to\infty}-\frac1n\log b_{n,\lfloor 6nq\rfloor}
+     =\sup_{0<p<1}\{Q(p)-6D(q\Vert p)\}.
+\end{equation}
+The choice $p=q$ costs no entropy and gives $I(q)\ge Q(q)$. A smaller $p$ widens the gap, at the price of an entropy penalty. The next theorem locates the best trade-off.
+
+\begin{theorem}[The optimizing coupling]\label{main}
+For $1/3<q<1$ the maximizer $p_*(q)$ in \eqref{rate} is unique and locally Lipschitz in $q$. For $1/3<q<\pc$ one has $p_*(q)<q$ and $I(q)>Q(q)$. For $\pc\le q<1$ one has $p_*(q)=q$. As $q\uparrow\pc$,
+\begin{align}
+ cG(q)&\le q-p_*(q)\le C G(q)^{8/15}, \label{shift}\\
+ c(q-p_*(q))^2&\le I(q)-Q(q)\le C G(q)^{16/15}.\label{gain}
+\end{align}
+In particular,
+\begin{equation}\label{relative}
+ \boxed{\quad I(q)=\theta(q)^2\big[1+O(\theta(q)^{2/15})\big].\quad}
+\end{equation}
+The derivative $I'$ is locally Lipschitz on $(1/3,1)$. At the transition $p_*'(\pc)=1$ and $I''(\pc)=0$.
+\end{theorem}
+
+\subsection{Previous results and plan of proof}
+Wang \cite[Theorem 1.3 and Proposition 7.1]{Wang} identified the upper and lower logarithmic orders of $I$ and $\theta^2$. He proved that their ratio tends to one if either function is regularly varying in $\pc-q$. His proof also gives uniqueness at $\pc$ and shows that $q-p_*=o(\pc-q)$, with a quantitative estimate under a power bound on the critical magnetization.
+
+Xu's scaling results \cite{Xscale,Xwindow} also imply the qualitative limits. To see the connection, let $R$ be the second-moment correlation length, $\chi$ the zero-field susceptibility and $S^2=R^3\chi$. In Xu's analysis, $S\theta$ tends to a positive constant and $S$ varies regularly with the distance to the transition. This supplies Wang's regular variation hypothesis. Moreover, for $n/S^2\to\infty$, Xu \cite[Theorem 1.2(ii) and \S2]{Xwindow} obtains
+\[
+ -\log b_{n,j}=n\theta(q)^2(1+o(1))+\log(R^3/S).
+\]
+Here $\log(R^3/S)$ has order $\log S$, since $S$ varies regularly in $R$ with index strictly between zero and three. The second term cancels on subtracting the logarithms at orders $2n$ and $n$. For one order it is negligible precisely when $n\theta^2/\log n\to\infty$, as $\log n=2\log S+\log(n/S^2)$. If $n/S^2$ stays bounded, $b_{n,j}$ tends to zero by monotonicity and the vanishing critical entry \cite[Theorem 1.1]{Wang}, while $n\theta^2$ remains bounded.
+
+Our aim is a uniform error bound in terms of the actual edge and the polynomial order, without appealing to these scaling limits. Wang bounds the absolute error between $-n^{-1}\log b_{n,j}$ and $I(q)$ by $O(\log^2(2n)/n)$ uniformly over positive entries. Our local estimate \eqref{uniform} compares directly with the \emph{squared angle}. It separates the effect of optimizing over the coupling from the effect of using a finite order. Equation~\eqref{two} then replaces the logarithm of the order by the logarithm of $2+n\theta^2$. Theorem~\ref{main} gives the corresponding relative power bound in the infinite-order limit.
+
+Sections~\ref{moments} and \ref{move} bound the change of the edge at each nearby coupling. This estimate is the common ingredient in two independent arguments. Section~\ref{tilt} compares binomial probabilities at two couplings to prove Theorem~\ref{single}. Sections~\ref{forests} and \ref{optimize} use two successive spanning forests to control the curvature of the variational problem and prove Theorem~\ref{main}.
+
+\section{How a change in coupling affects one moment}\label{moments}
+To compare a probability at a given rank with its binomial average, we will change the coupling slightly. We first need to know how much the edge can move during that change. We begin with a finite moment. Its derivative can be expressed in terms of a nearest-neighbour correlation.
+
+
+Let $\mu_p$ be the law of $x=\cos^2\varphi$ for a zero at $h=i\varphi$ sampled from the limiting zero measure, and set $R=\max\supp\mu_p=1-G$. For $0<p<1$ write $v=\log(p/(1-p))$ and $Q_n=-n^{-1}\log A_n$ for $n\ge1$. A function of $p$ differentiated in $v$ is always composed with $p=e^v/(1+e^v)$.
+
+Here and below the limiting measure counts each zero once per field period, with multiplicity, normalized by the number of spins. The moment formula and Wang's equal-weight estimate \cite[(2.3), Lemma 6.1]{Wang} give
+\begin{equation}\label{moment}
+ A_n=\int x^n\,d\mu_p(x),\qquad
+ (32n)^{-3}R^n\le A_n\le R^n,\qquad
+ 0\le Q_n-Q\le 3\log(32n)/n.
+\end{equation}
+The polynomial factor is important. The estimate follows by representing orders $n$ and $2n$ on the same torus of side $8n+8$. Its zeros have equal mass, counting multiplicity, so $A_{2n}\le(8n+8)^3 A_n^2$. Iterating over doubled orders gives \eqref{moment}. Positivity of $C_n$ in powers of $u=e^v$ makes $\log C_n(e^v)$ convex. Thus
+\begin{equation}\label{curv}
+ \partial_v^2 Q_n\le6p(1-p)\le3/2,\qquad
+ Q(v)-3v^2/4\ \text{is concave}.
+\end{equation}
+The second assertion follows by taking the pointwise limit. Both one-sided slopes exist.
+
+Let $e_1$ be a coordinate unit vector. Put $B_n=[s^n](1-\av{\sigma_0\sigma_{e_1}})$ and $H_n=\sum_{j=0}^n A_j A_{n-j}$. Hou proves coefficientwise positivity for both the connected correlation and the bond deficit \cite{Hou,HouR}. See also \cite[Theorem 4]{Spin} and \cite[\S3]{Wang}.
+\begin{equation}\label{pairs}
+ \partial_K A_n=6n B_n,\qquad 0\le B_n\le H_{n-1}-H_n \qquad(n\ge1).
+\end{equation}
+Indeed, the pressure derivative in $K$ is three times the nearest-neighbour correlation, and $\partial_h s=-2s\tanh h$. Commuting the derivatives at fixed order gives the factor six. The upper bound follows by subtracting the connected pair, whose coefficients are nonnegative, from $1-m^2=1-(1-s)\sum H_n s^n$. The finite-graph identities pass to the lattice by stabilization at fixed order \cite[\S2]{Wang}. In particular $Q_n$ and $Q$ are nonincreasing.
+
+We keep the exponent $\rho$ in the following upper bound explicit to show how it affects the speed estimate.
+\begin{equation}\label{rho}
+ m(\kc,h)\le C h^\rho\qquad(0<h\le1),\qquad 0<\rho<1.
+\end{equation}
+
+\begin{lemma}\label{finite}
+Under \eqref{rho}, uniformly below and near $\kc$ and for $n\ge2$,
+\[
+ 0\le-\partial_v Q_n\lesssim n^{-(1+\rho)/2}
+                    \big(nG+\log(2n)\big)^{(3+\rho)/2}.
+\]
+\end{lemma}
+\begin{proof}
+Take independent $x,y$ of law $\mu_p$, and put $z=1-x$, $w=1-y$. The difference $H_{n-1}-H_n$ is the expectation of
+\[
+ \frac{zx^n-wy^n}{x-y}
+\]
+with its continuous diagonal value. On $x\ge y$ drop the term $-y^n$ after writing the numerator as $z(x^n-y^n)-(x-y)y^n$. This gives the upper bound
+\[
+ zx^{n-1}\min\{n,1/(w-z)\}
+ \le zx^{n-1}\frac{1+2nz}{z+w}.
+\]
+Take $1/(w-z)=+\infty$ on the diagonal, with the whole bound set to zero at $z=w=0$. By symmetry, doubling the integral of this nonnegative bound over $x\ge y$ also covers any diagonal atoms. The moment expansion gives, for $z>0$ (by a limit at $z=1$),
+\[
+ \int\frac{d\mu_p(y)}{z+w}\le\int\frac{d\mu_p(y)}{z+w-zw}
+ =\frac{m(K,\atanh\sqrt z)}{\sqrt z}.
+\]
+The magnetization on the right is at most $Cz^{\rho/2}$ by monotonicity in $K$, \eqref{rho} and boundedness away from $z=0$. Define $d\nu=x^{n-1}d\mu_p/A_{n-1}$. Since $A_n/A_{n-1}\ge A_1=(1-(1-p)^6)/2$ by moment log convexity, \eqref{pairs} and $dK/dv=p/2$ give
+\[
+ -\partial_v Q_n=3p B_n/A_n\lesssim
+ \E_\nu\big[z^{(1+\rho)/2}(1+2nz)\big].
+\]
+Finally $x/R\le e^{-(z-G)}$ on the support. By \eqref{moment},
+$\nu\{n(z-G)>t\}\le\min(1,Cn^3e^{-t/2})$. Integrating the tail, splitting at $8\log(2n)$, bounds every fixed positive moment of $1+nz$ by the corresponding power of $C(nG+\log(2n))$. This proves the estimate.
+\end{proof}
+\section{How fast can the edge move?}\label{move}
+Finite-volume zero motion and uniform comparisons of angles are studied in \cite{motion,Xgap,Ximag}. Here we need an upper bound on the speed that tends to zero at criticality, even if the two one-sided speeds differ. The small error in \eqref{moment} cannot simply be differentiated. Instead we estimate the variation on a short interval. The moment order is chosen at its left endpoint and held fixed.
+
+\begin{proposition}\label{speed}
+Suppose \eqref{rho} holds. As $p\uparrow\pc$ both one-sided derivatives satisfy
+\begin{equation}\label{abstractspeed}
+ 0\le-\partial_v^\pm Q\lesssim
+ G^{1/2+\rho/6}\log^{1/3}(e/G).
+\end{equation}
+In the cubic model this gives
+\begin{equation}\label{speedactual}
+ |\partial_v^\pm Q|\lesssim G^{8/15},\qquad
+ 0\le-\partial_K^\pm\theta\lesssim G^{1/30}
+ \lesssim(\kc-K)^{1/12}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $g=G(p)>0$, $L=\log(e/g)$ and choose
+\[
+ m_0=\left\lceil g^{-1-\rho/3}L^{1/3}\right\rceil,\qquad
+ d=g^{1/2+\rho/6}L^{1/3}.
+\]
+The choice balances the moment error $\log(2m_0)/m_0$ against $d^2$ and gives $m_0g/\log(2m_0)\to\infty$. Put $v_c=\log(\pc/(1-\pc))$ and $b=\min(v+d,v_c)$. On $[v,b)$ the gap is at most $g$, so Lemma~\ref{finite} gives $|\partial_v Q_{m_0}|\lesssim m_0 g^{(3+\rho)/2}\lesssim d$. Since $Q$ vanishes from $v_c$ onwards, \eqref{moment} gives
+\[
+ 0\le Q(v)-Q(v+d)=Q(v)-Q(b)
+ \le Q_{m_0}(v)-Q_{m_0}(b)+3\log(32m_0)/m_0\lesssim d^2 .
+\]
+By \eqref{curv}, the tangent line with either one-sided slope, plus a quadratic of curvature $3/2$, lies above $Q$. Consequently
+\[
+ 0\le-\partial_v^\pm Q(v)\le
+ \frac{Q(v)-Q(v+d)}d+\frac34d.
+\]
+This proves \eqref{abstractspeed}. At $v_c$, monotonicity and \eqref{curv} give $0\ge Q^\prime_-(v_c)\ge Q^\prime_+(v_c)=0$.
+
+\emph{The critical field bound.} To absorb the logarithm in \eqref{abstractspeed} we need a strict margin $\rho>1/5$. In a finite free box at $\kc$, write $M$ for the mean magnetization per site in field $h>0$. Li, Mei and Xia \cite[(5.3)--(5.4)]{LMX}, with the field on all sites, give
+\[
+ M^4\lesssim \mathcal B(r)/r^3
+ \quad\text{if } h M\le r^{-3},
+ \qquad
+ \mathcal B(r)=\sum_{|y|_\infty\le r}\av{\sigma_0\sigma_y}_{\kc,0}^{\,2}.
+\]
+The critical bubble on the right is bounded by $Cr^{1-\delta}$ for some $0<\delta<1$ by \cite[Theorem 1.1 and p.~2]{Bubble}. Taking $r=\lfloor(hM)^{-1/3}\rfloor$ at small $h$ gives $M^4\lesssim(hM)^{(2+\delta)/3}$. Passing to increasing boxes gives \eqref{rho} with $\rho=(2+\delta)/(10-\delta)>1/5$. Indeed the free averages are bounded above by the infinite-volume value, and spins at distance at least $l$ from the boundary have mean at least the central value in the free cube of radius $l$, by Griffiths monotonicity. First exhaust and then let $l$ grow. Xu \cite[(1.7)]{Xray} also gives the strict field power directly by taking $N=K_0=J_0=1$.
+
+This proves the first inequality of \eqref{speedactual}. Since $dQ/d\theta=2\tan\theta$ and $dK/dv=p/2$, the angular bound follows. For its last form one may use Xu \cite[(1.6)]{Xray} or argue as follows. In the disordered phase $\chi=\int(1-x)^{-1}d\mu_p(x)\gtrsim(\kc-K)^{-1}$ \cite[(10.1)]{Wang}. Setting $\tanh h=\sqrt G$ in \eqref{field} yields
+$\sqrt G\,\chi/2\le m(K,h)\lesssim G^{1/10}$, since $1-x\ge G$ on the support. Hence $G\lesssim(\kc-K)^{5/2}$.
+\end{proof}
+
+This argument separates the field input from the comparison itself. For example, the weaker choice $\rho=1/15$ of \cite[Proposition 10.1]{Wang} still gives a positive power in the relative error, without using the strict bubble estimate. Neither choice asserts that the magnetization has an exact power law.
+
+\section{Reading the edge from one or two entries}\label{tilt}
+The probability at a given rank contains a magnetic factor in addition to its exponential decay. To see why two orders suffice, we must retain both factors in the estimates. Write $K(p)=-\frac12\log(1-p)$ and, for this section, define
+\[
+ N_p=1+nQ(p),\qquad a_p=\sqrt{\theta(p)^2+2/n},\qquad
+ M_p=m(K(p),a_p).
+\]
+Here $a_p$ is a \emph{real} field. Since $Q(p)\sim\theta(p)^2$ at the transition, $a_p^2\asymp N_p/n$ near $\pc$. All estimates below are uniform for $p$ near $\pc$ on the disordered side and $n$ sufficiently large.
+
+\begin{lemma}[Size of the binomial average]\label{bulk}
+For $\mathcal H_n(p)=A_n(p)/c_n$, one has
+\begin{equation}\label{bulkbound}
+ \frac{c\,M_p}{N_p\log^3(2N_p)}\,e^{-nQ(p)}
+ \ \le\ \mathcal H_n(p)\ \le\ C N_p M_p\, e^{-nQ(p)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the upper bound put $z=1-x$. Since $0\le x\le R=e^{-Q(p)}$, we have
+\[
+  x^n(1+nz)\le R^n(1+nG)\le R^n N_p .
+\]
+Indeed $x^n(1+n(R-x))\le R^n$ by the binomial theorem, and $z=R-x+G$ with $G\le Q(p)$.
+
+At $h=\atanh(n^{-1/2})$, equations \eqref{field} and \eqref{moment} give
+\[
+ \int\frac{d\mu_p(x)}{1+nz}
+ \le \frac{m(K(p),h)}{\sqrt n}\le \frac{M_p}{\sqrt n},
+\]
+where $h\le a_p$ for large $n$. Use $c_n\asymp n^{-1/2}$ to conclude.
+
+For the other direction we need enough zeros close to the edge. On the isotropic ray, Xu's counting estimate \cite[Theorem 1.1, (1.2)]{Xray} bounds the limiting number per site of positive zero heights up to $a$ from below by
+\[
+ c\,\frac{\lambda^{3/2}}{\log^3(2/\lambda)}\,a\,m(K(p),a)
+ \qquad\text{if}\qquad
+ (1+\lambda)\theta(p)\le a\le a_0,\quad 0<\lambda\le\tfrac12 .
+\]
+Take $a=a_p$ and $\lambda=1/(2N_p)$. Indeed $(2\lambda+\lambda^2)\theta(p)^2\le 2/n$ since $\theta(p)^2\le Q(p)$. Xu counts positive heights including period translates. Take one period centred at zero. Since $0<\theta(p)\le a_p<\pi/2$, the mass $\mu_p([\cos^2 a_p,1])$ is twice the positive count per site, by the symmetry of the two signs. On this interval $x^n\ge e^{-4} R^n$. In fact $R-x\le a_p^2-\theta(p)^2=2/n$ by the sine addition formula, while $x\ge1/2$ for the parameters under consideration. Thus $R/x\le 1+4/n$. Multiplication by $c_n^{-1}\asymp\sqrt n$ now gives the lower bound, since $a_p\sqrt n\asymp\sqrt{N_p}$.
+\end{proof}
+
+\begin{lemma}[From an average to its central entry]\label{point}
+For $q=j/(6n)$ near $\pc$ from below,
+\begin{equation}\label{pointwise}
+ \left|-\frac1n\log\frac{b_{n,j}}{M_q}-Q(q)\right|
+ \le C\left(Q(q)^{16/15}+\frac{\log(2N_q)}n\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the integer mean $j$ the binomial upper tail is bounded below uniformly. Here is a finite proof. Set $Y=X_q-j$, $v=\E Y^2=j(1-q)\ge1/2$ and $s=2\sqrt v$. The variance bound follows from $1\le j<6n$. The binomial fourth moment is $3v^2+v(1-6q(1-q))\le5v^2$. Taking expectations in the elementary inequality
+\[
+  2s^3Y+3s^2Y^2-Y^4\le 5s^4\ind_{\{Y\ge0\}}
+\]
+gives $\Pr(X_q\ge j)\ge7/80>1/32$. By monotonicity $b_{n,j}\le32\mathcal H_n(q)$, which proves one side of \eqref{pointwise} by Lemma~\ref{bulk}.
+
+For a lower bound, move the binomial mean a little to the left, as in Xu \cite[\S5]{Xwindow}. We keep the weights $b_{n,k}$ in the discarded tail. For $p<q$ the ratio of the two binomial probabilities decreases with $k$ and equals $e^{-6nD(q\Vert p)}$ at $k=j$. Splitting the sum at $j$ thus gives
+\begin{equation}\label{tilted}
+ \mathcal H_n(p)\le b_{n,j}+e^{-6nD(q\Vert p)} \mathcal H_n(q).
+\end{equation}
+Keeping $\mathcal H_n(q)$ is important because it contains the same small magnetic factor as $\mathcal H_n(p)$.
+
+Write $N=N_q$, $a=\theta(q)^2$ and move from $q$ to $p=q-\delta$, where
+\[
+ \delta^2=B\left(a^{16/15}+\frac{\log(2+na)}n\right).
+\]
+We choose $B$ large and fixed. We claim that
+\begin{equation}\label{osc}
+ 0\le Q(p)-Q(q)\le \delta^2 .
+\end{equation}
+Indeed, Proposition~\ref{speed} and boundedness of $dv/dp$ give $Q(p)-Q(q)\le A\delta Q(p)^{8/15}$ by monotonicity and the mean value inequality. If $Q(p)\le2Q(q)$, use $Q(q)\le3a$ and take $B\ge36A^2$. Otherwise, squaring the inequality and using $Q(p)<2(Q(p)-Q(q))$ gives
+\[
+ Q(p)-Q(q)\le 2A^2\delta^2 Q(p)^{1/15}\le\delta^2
+\]
+once $q$ is close enough to $\pc$ and $n$ large enough. This proves \eqref{osc} and gives $N_p\le N+n\delta^2\le C(1+B)N$.
+
+The small change of coupling preserves a fixed fraction of the magnetization. In fact $a_p\ge a_q$ by monotonicity of the edge, and Wang's real-field comparison \cite[(9.6)]{Wang} gives
+\[
+ 0\le\log\frac{m(K(q),a_q)}{m(K(p),a_q)}
+ \le a_q^{-2/3}\log\frac{K(q)}{K(p)}
+ \lesssim a_q^{-2/3}\delta .
+\]
+This stays bounded since $\delta\le C_B\sqrt{N/n}\lesssim C_B a_q$. Thus $M_p\ge c_B M_q$.
+
+By \eqref{bulkbound}, \eqref{osc} and $D(q\Vert p)\ge 2\delta^2$, the ratio of the discarded tail in \eqref{tilted} to $\mathcal H_n(p)$ is at most
+\[
+ C(1+B)N^2\log^3(2C(1+B)N)\exp(-11n\delta^2).
+\]
+Here the magnetization ratio is at most two for each fixed $B$ once $a_q$ is sufficiently small. Since the exponential is at most $(2+na)^{-11B}$ and $N\le 1+3na$, a single choice of $B$ makes the ratio at most $1/2$ throughout, including bounded $N$. Thus $b_{n,j}\ge \mathcal H_n(p)/2$. Taking logarithms in \eqref{bulkbound} and applying \eqref{osc} proves \eqref{pointwise}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+For one entry, the independent-spin comparison $M_q\ge\tanh a_q\gtrsim n^{-1/2}$ makes the cost of dropping $M_q$ at most $O(\log(2n)/n)$. Since $Q(q)=\theta(q)^2+O(\theta(q)^4)$, \eqref{pointwise} proves \eqref{uniform} and the sufficient direction in \eqref{iff}.
+
+To see necessity, restrict to a subsequence on which $n\theta(q)^2\le C\log n$. Then $N_q=O(\log n)$, and the critical field bound \eqref{rho} gives $M_q\le C(\log n/n)^{\rho/2}$. Combining $b_{n,j}\le C\mathcal H_n(q)$ with \eqref{bulkbound} gives
+\[
+ -\log b_{n,j}\ \ge\ nQ(q)+\frac{\rho}{2}\log n-O(\log\log n).
+\]
+As $Q(q)\ge\theta(q)^2$, the excess is too large for the relative error to vanish.
+
+For two entries at the same $q$, the real fields $\sqrt{\theta(q)^2+2/n}$ and $\sqrt{\theta(q)^2+1/n}$ differ by a factor at most $\sqrt2$. The same holds for their magnetizations because $m(K,h)/h$ is nonincreasing by the zero representation \cite[\S9]{Wang}. Subtracting the logarithms in \eqref{pointwise} at orders $2n$ and $n$, then dividing by $n$, proves \eqref{two}.
+\end{proof}
+
+\paragraph{Which estimate needs the zero count?}
+For \eqref{uniform} and \eqref{iff} alone, one can omit Xu's lower count. By \eqref{moment}, $\mathcal H_n(p)e^{nQ(p)}$ lies between $c n^{-5/2}$ and $C n^{1/2}$. Replace $\log(2+na)$ in the definition of $\delta^2$ by $\log(2n)$. This increases the shift for small $a$, and the proof of \eqref{osc} still applies. The discarded fraction is now at most $C n^3 e^{-11n\delta^2}$, so the two bounds on the central entry again give \eqref{uniform}. Necessity uses only the upper bound in \eqref{bulkbound}. The lower count is what lets us retain $M_p$ on both sides for the sharper two-order estimate.
+
+\section{Two forests bound the powers of the bond variable}\label{forests}
+We now turn to Theorem~\ref{main}. For uniqueness, the useful variable is $x=-\log(1-p)=2K$. Each factor $1+u=e^x$ has logarithm linear in $x$, whereas $\log u=\log(e^x-1)$ is concave. We will obtain convexity by dividing $C_n$ by $u^{2n}$. This works if each term of a positive expansion carries at most $2n$ powers of $u$ outside the factors $1+u$.
+
+\begin{lemma}\label{cone}
+For $n\ge1$ there is an expansion
+\begin{equation}\label{forest}
+ C_n(u)=\sum_{a,b}c_{a,b}u^a(1+u)^b,\quad
+ c_{a,b}\ge0,\quad n\le a\le2n-1,\quad b\ge0,\quad a+b\le6n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the finite-graph formulas of Hou and Wang \cite{Hou,Wang}. The extra assertion is the upper bound $2n-1$ on $a$. Let $H$ be a finite graph of maximum degree six, and let $e=ab$ be a missing edge whose addition preserves that bound. Write $t=1-p=e^{-2K}$, and set
+\[
+ F_i^H=\frac{\av{\sigma_i}_H}{\tanh h},\quad
+ L_{ab}^H=1-\av{\sigma_a\sigma_b}_H,\quad
+ P_H=\frac{Z_H}{(2\cosh h)^{|V(H)|}e^{K|E(H)|}},\quad
+ R_D^H=\frac{P_{H-D}}{P_H}.
+\]
+In $D_i^{H;e}=\partial_{p_e} F_i^{H+e}|_{p_e=0}$ the new bond alone has variable parameter $p_e$. By \cite[(3.2)--(3.4), (3.7)--(3.8)]{Wang},
+\begin{align}
+ D_i^{H;e}
+ &=\sum_{\substack{D\ni i,a\\ b\notin D}}
+ (s/2)^{|D|}(R_D^H)^2 W_D(i,a) F_b^{H-D}
+    + (a\leftrightarrow b),\label{replica}\\
+ [s^n]L_{ab}^H&=n^{-1}\sum_i[s^n]D_i^{H;e},\quad
+ \frac{P_H}{P_{H+e}}=\frac1{1-pL_{ab}^H/2},\qquad
+ F_i^{H+e}=F_i^H+\frac{pD_i^{H;e}}{1-pL_{ab}^H/2}.\label{updates}
+\end{align}
+The coefficient identity is for $n\ge1$. With independent fair signs $\xi_j$ and $\tau_f=\xi_j\xi_k$ for $f=jk$, the component weight is
+\[
+ W_D(i,a)=
+ \E\left[\xi_i\xi_a
+ \prod_{f\in E(H): f\cap D\ne\varnothing}t
+ \sum_{\substack{B\subseteq E_H(D)\\(D,B)\ {\rm connected}}}
+       \prod_{f\in B}(e^{2K\tau_f}-1)\right].
+\]
+Here $H-D$ denotes vertex deletion and $E_H(D)$ the edges internal to $D$. On a singleton we count the empty edge set as connected. Only signs on $D$ occur in the expectation.
+
+\paragraph{First forest.}
+Fix an edge order. Scan all internal edges in this order, accepting an edge precisely when it belongs to $B$ and joins two current components. For each accepted tree, all edges whose ends were already joined when scanned are optional. All remaining non-tree edges are absent. This is the usual spanning-tree partition \cite[\S3]{PY}. It works also for arbitrary, possibly disconnected sets with a forest in place of a tree, because the accepted edges determine every intermediate partition.
+
+Put $k=|D|$ and $b_f=\ind_{\{\tau_f=-1\}}$. After summing the optional choices, the individual weights on accepted, optional and absent internal edges are respectively
+\[
+ p\tau_f t^{b_f},\qquad t^{2b_f},\qquad t .
+\]
+This uses $t(e^{2K\tau_f}-1)=p\tau_f t^{b_f}$. Boundary edges cost $t$. Extract $p^{k-1}$ from the tree. The remaining sign is the character $\xi_i\xi_a\prod_{f\ {\rm accepted}}\tau_f$.
+
+\paragraph{Second forest.}
+On the graph of the accepted and optional edges only, expand
+\[
+ t^{w b_f}=t^w+(1-t^w)\ind_{\{\tau_f=1\}},\qquad w=1\text{ or }2 .
+\]
+Group the chosen equality edges by their accepted forest. The expectation of the sign character times the equality indicators depends only on the final components. It is zero if any component carries odd parity, and $2^{\#\text{components}-k}$ otherwise. Optional choices sum to one. Each accepted equality contributes $1-t^w$, either $p$ or $p(1+t)$, and each forced absence contributes $t^w$. This adds at most $k-1$ powers of $p$.
+
+\paragraph{Passing through the recurrences.}
+To carry these bounds from a single component to the full graph, we keep track of the terms before changing variables. At order $n>0$ we seek a positive sum of terms
+\[
+ p^a t^j(1+t)^\ell,\qquad n\le a\le2n-1,\qquad a+j+\ell\le6n.
+\]
+We prove it simultaneously for $F_i^H,R_D^H,pD_i^{H;e}$ and $pL_{ab}^H$ on all allowed graphs, by induction on $n$. Order zero consists of nonnegative constants, zero for the last two objects. In $pD_i^{H;e}$ a component of size $k$ contributes $s^k$. The two passes together with the external $p$ give between $k$ and $2k-1$ explicit factors $p$. Each internal edge costs at most two in total degree, each boundary edge at most one. If $\partial_H D$ denotes the edges leaving $D$, the total cost is bounded by
+\[
+ 1+2|E_H(D)|+|\partial_H D|=1+\sum_{z\in D}\deg_H(z)\le6k ,
+\]
+since the missing edge leaves $\deg_H(a)\le5$.
+
+The factors $(R_D^H)^2F_b^{H-D}$ in \eqref{replica} now use only orders below $n$. The degree and power bounds add under multiplication, preserving at least one unit of slack in the upper bound on $a$ at every positive order. This proves the assertion for $pD_i^{H;e}$ and then for $pL_{ab}^H$ by \eqref{updates}. The geometric series in \eqref{updates} has inner constant zero. Deleting incident edges one at a time gives $R_D^H$, since isolated vertices contribute one to $P_H$. Adding edges from the empty graph gives $F_i^H$. The construction uses only coefficients already obtained, so the induction closes.
+
+Apply the result to a sufficiently large cubic torus at fixed order. With $t=(1+u)^{-1}$, multiplication by $(1+u)^{6n}$ sends a term to
+$u^a(1+u)^{6n-a-j-\ell}(2+u)^\ell$. Expand $2+u=1+(1+u)$ to get \eqref{forest}.
+\end{proof}
+\section{The gain from changing the coupling}\label{optimize}
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Uniqueness.}
+Set $x=-\log(1-p)$, $v(x)=\log(e^x-1)$ and
+\[
+ P(v)=\log4+6x-Q(p)=\lim_{n\to\infty} n^{-1}\log C_n(e^v).
+\]
+Since $v'=1/p$ and $v''=-(1-p)/p^2$, each term of $C_n(e^v)e^{-2nv}$ in \eqref{forest} is log convex in $x$. Indeed its logarithm, apart from a constant, is $(a-2n)v(x)+bx$. The sum is log convex by H\"older's inequality. Consequently $F(x)=P(v(x))-2v(x)$ is convex.
+
+To maximize \eqref{rate}, minimize
+\[
+ J_q(x)=6D(q\Vert p(x))-Q(p(x))=F(x)-(6q-2)v(x)+\text{constant in }x.
+\]
+For $1/3<q<1$ this is strictly convex, with curvature bounded below in the distributional sense by $(6q-2)(1-p)/p^2$. It tends to infinity at both ends of $0<x<\infty$. Indeed $R\ge A_1$ gives $Q(p)\le\log(1/p)+O(1)$ as $p\downarrow0$, while the entropy term grows as $6q\log(1/p)$. As $p\uparrow1$, $Q$ vanishes and the entropy diverges. The minimizer $x_*$ therefore exists and is unique.
+
+Let $p_*=p(x_*)$. Comparing the two minimizing inequalities for $q_2>q_1$ shows $p_*(q_2)\ge p_*(q_1)$. At a minimizer $(6q-2)/p_*\in\partial F(x_*)$, where $\partial$ denotes the convex subdifferential. Its monotonicity at distinct minimizers gives
+\[
+ 1\le \frac{p_*(q_2)}{p_*(q_1)}\le\frac{6q_2-2}{6q_1-2}.
+\]
+This proves local Lipschitz continuity, including the case of coincident minimizers.
+
+\emph{Why the interval contains the transition.} To see that $\pc>1/3$, join each outgoing bond of a plus-boundary cube to a common extra spin, keeping parallel bonds. By spin reversal the plus magnetization at the centre is the zero-field correlation with that spin. In the high-temperature expansion extract a simple path between them and bound the remaining even sum by the unrestricted one. This bounds the correlation by the sum of $(\tanh K)^{\text{length}}$ over the paths. After its first step a self-avoiding lattice walk has at most $5^3-1$ extensions by three steps, since a nonbacktracking triple can close a square with the last step. Before its final bond, with at most six choices, the path must traverse at least the radius of the cube. Thus the sum tends to zero for $\tanh K<(5^3-1)^{-1/3}$, strictly beyond $1/5$. Use $p=2\tanh K/(1+\tanh K)$.
+
+\emph{Controlling the gain.} At and above $\pc$ the function $Q$ and its first derivative vanish, by Proposition~\ref{speed} and continuity. Hence $x(q)=-\log(1-q)$ minimizes $J_q$ there. For $q$ near $\pc$, both $x(q)$ and $x_*$ belong to a common compact interval on which $J_q$ is strongly convex with a uniform constant $\lambda>0$. The supporting quadratics at these two points give, for every $\xi\in\partial J_q(x(q))$,
+\begin{equation}\label{objective}
+ \frac{\lambda}{2}|x(q)-x_*|^2
+ \le J_q(x(q))-J_q(x_*)= I(q)-Q(q)
+ \le\frac{|\xi|^2}{2\lambda}.
+\end{equation}
+For the last inequality minimize the supporting quadratic at $x(q)$. The entropy term has derivative zero there. Therefore $|\xi|\lesssim G(q)^{8/15}$ by \eqref{speedactual} and $dv/dx=1/p$. As $dp/dx\le1$, we obtain \eqref{gain} and the upper bound in \eqref{shift}.
+
+\emph{Why the shift is strict.} For the reverse bound, optimality in $v$ gives $6(q-p_*)$ between the two one-sided values of $-\partial_v Q$ at $p_*$. In particular $p_*\le q$. On a compact interval about $\kc$, Xu \cite[(1.3)]{Xgap} proves
+\[
+ \tan\theta(K_2)\le e^{-c(K_2-K_1)}\tan\theta(K_1)\qquad(K_1<K_2),
+\]
+where the argument now denotes $K$. Thus $-\partial_K^\pm\theta\ge c\sin\theta\cos\theta$ below $\kc$. Hence $-\partial_v^\pm Q=-p\tan\theta\,\partial_K^\pm\theta\ge cpG$. Since $p_*(q)\to\pc$ by continuity, $6(q-p_*)\ge c p_*G(p_*)\gtrsim G(q)$, proving \eqref{shift}. The same argument at any fixed $1/3<q<\pc$ gives $p_*<q$, since $p_*>0$ and the strict motion estimate holds on compact intervals of positive couplings. Uniqueness then gives $I(q)>Q(q)$.
+
+\emph{The rate and its derivative.} Since $Q=\theta^2+O(\theta^4)$ and $G\le\theta^2$, \eqref{gain} gives \eqref{relative}. To differentiate \eqref{rate}, bound its difference quotient from both sides by fixing the optimizer first at one endpoint and then at the other. Continuity of $p_*$ gives
+\begin{equation}\label{gradient}
+ I'(q)=6\left(\log\frac{p_*(q)}{1-p_*(q)}-\log\frac q{1-q}\right).
+\end{equation}
+This is locally Lipschitz and strictly negative for $1/3<q<\pc$. Since $G(q)\lesssim(\pc-q)^{5/2}$, \eqref{shift} yields $q-p_*(q)=O((\pc-q)^{4/3})$. The identity $p_*(q)=q$ on the right now gives $p_*^\prime(\pc)=1$. Substitution in \eqref{gradient} yields $I^{\prime\prime}(\pc)=0$.
+\end{proof}
+
+\section{Checks and consequences}\label{checks}
+
+\subsection{An exact check on the chain}
+In one dimension the degree is two, so $2n$ replaces $6n$ in \eqref{row} and the entropy cost in \eqref{rate} is $2D$. The larger transfer eigenvalue is $e^K(\cosh h+\sqrt{\sinh^2 h+e^{-4K}})$. Its logarithmic derivative gives $m/\tanh h=(1-p(2-p)s)^{-1/2}$, so $G=(1-p)^2$ and $C_n=\binom{2n}{n}[u(2+u)]^n$ \cite[(13.1)]{Wang}. For $1/2<q<1$, the equation $2q=\partial_v\log(u(2+u))$ gives
+\[
+ p_*=2-1/q,\qquad q-p_*=(1-q)^2/q,\qquad
+ I(q)=(2q-1)\log(2q-1)-2q\log q .
+\]
+In particular $I(q)-Q(q)\sim(1-q)^3$ as $q\uparrow1$. This verifies the sign of the gain and the angle convention. The critical endpoint of the chain is $p=1$, outside the compact interval used in \eqref{objective}.
+
+\subsection{How smooth is the transition?}
+Although $I$ has zero slope and curvature at $\pc$, it cannot be continued through $\pc$ by a Taylor expansion of arbitrarily high order. Put $t=\pc-q>0$. By Xu \cite[Theorem 1.2, (1.6)]{Xray} on the isotropic ray, there are $5/4<\beta<3/2$ and $\gamma=1/[2(\beta-1)]<2$ such that
+\[
+ c t^{2\gamma+1}\le I(\pc-t)\le C t^{2\beta}.
+\]
+Indeed $\kc-K(q)\asymp t$, and \eqref{relative} transfers both bounds from $\theta^2$. Any two-sided Taylor polynomial of degree five for $I$ at $\pc$ would vanish identically, because $I$ is zero to the right. This would give $I(\pc-t)=o(t^5)$, contrary to the lower bound. Similarly, a two-sided expansion of $p_*$ through order four would agree with the identity to that order. Equation~\eqref{gradient} would then imply $I'(\pc-t)=o(t^4)$, with the same contradiction after integration. If $p_*$ extends analytically from below, its first departure from the identity must have order two or three, since integration of \eqref{gradient} raises the order by one.
+
+\section{Discussion}\label{discussion}
+As the Curie point approaches, the nearest Lee--Yang singularity limits the range of the zero-field expansion of the magnetic response. Our results show how to measure this shrinking range from coefficients computed near saturation.
+
+A moment weights a zero at small imaginary height $\varphi$ by $\cos^{2n}\varphi$, approximately $e^{-n\varphi^2}$. The quantity $n\theta^2$ therefore compares the gap to the resolution of the moment. The shift of the optimizing coupling adds a positive cost to the rate, but Theorem~\ref{main} bounds this cost by a higher power of the gap. A second effect is the decreasing mass of zeros near the edge. Equation~\eqref{pointwise} relates this mass to the magnetization in a small real field. Doubling the order changes the magnetization by at most a constant factor, so its contribution to the difference of the logarithms stays bounded.
+
+For instance, when $n\theta(q)^2\sim\sqrt{\log n}$, the single-entry estimate overstates the squared angle by an unbounded factor, as the proof of \eqref{iff} shows. The two-entry estimate still has vanishing relative error.
+
+At finite order, set $T=\Pr(X_q\ge j)$ with $q=j/(6n)$. Monotonicity gives $c_n T b_{n,j}\le A_n(q)\le\cos^{2n}\theta(q)$ and hence
+\[
+ \theta(q)\le\arccos\left((c_n T b_{n,j})^{1/(2n)}\right).
+\]
+This explicit bound cannot certify an open gap. For $n\theta^2=O(1)$ one needs finer information, such as Xu's profile \cite{Xwindow}. Neither the cost of obtaining the required entries nor the value of $\kc$ at which the gap closes follows from our estimates.
+\paragraph{Scope of the Lean companion.}
+The Lean~4 companion \cite{comp} treats both theorems. For Theorem~\ref{single}, \texttt{EdgeWindow.Ray.theorem\_one} checks the estimates and limits along grid sequences from uniform bounds on rows, binomial averages, edge motion and magnetization. A separate lemma derives the average bounds from support, counting and field estimates for the zeros. For Theorem~\ref{main}, \texttt{Edge.edge\_recovery} checks the relative error, shift and gain bounds given moment estimates, a positive expansion and an attained variational problem. The physical construction of these inputs, including the replica recursion and identification of the limiting rate, remains in the mathematical argument and cited work. The companion's README lists the precise assumptions.
+
+\paragraph{Authorship and use of AI.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\par\medskip
+\begingroup\fontsize{10}{11.8}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.8pt}\setlength{\parsep}{0pt}
+\bibitem{motion} Q. Hou, J. Jiang and C. M. Newman. Motion of Lee--Yang zeros. \href{https://arxiv.org/abs/2208.00917v1}{arXiv:2208.00917v1} (2022).
+\bibitem{Hou} X.-J. Hou. Coefficient inequalities at strong field for Ising ferromagnets. \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/positive/replicas.tex\#L34-L44}{Coefficient signs, revision \texttt{c03c196}} (2026).
+\bibitem{HouR} X.-J. Hou. How many terms recover a critical Ising correlation? A limit law for the order of the field expansion. \href{https://github.com/certainpineapple/Ising-in-a-field/blob/6506d52070cd1eeb580d82796dd1a1e8c7e663dd/papers/recovery/series.tex}{Positivity and two envelopes, revision \texttt{6506d52}} (2026).
+\bibitem{Bubble} K. H\"ubner. Strict relative bubble growth and spin decay in the three-dimensional Ising model. \href{https://hexagonmath.org/2612.02410v2}{Hexagon 2612.02410v2} (2026).
+\bibitem{Spin} K. H\"ubner. Uniform absolute convergence of high-field expansions for cubic Ising spin correlations. \href{https://hexagonmath.org/2612.05622v1}{Hexagon 2612.05622v1} (2026).
+\bibitem{JN} J. Jiang and C. M. Newman. Thermodynamic limit of the first Lee--Yang zero. \href{https://arxiv.org/abs/2210.03602v2}{arXiv:2210.03602v2} (2022).
+\bibitem{LMX} X. Li, W. Mei and A. Xia. Scaling relations for the three-dimensional Ising model. \href{https://arxiv.org/abs/2612.27027v2}{arXiv:2612.27027v2} (2026).
+\bibitem{PY} A. Procacci and S. A. Yuhjtman. Convergence of Mayer and virial expansions and the Penrose tree-graph identity. \href{https://arxiv.org/abs/1508.07379v2}{arXiv:1508.07379v2} (2016).
+\bibitem{Wang} Y. Wang. Integer thresholds and the Lee--Yang edge of the cubic Ising model. \href{https://hexagonmath.org/2612.07776v1}{Hexagon 2612.07776v1} (2026).
+\bibitem{Xgap} S. Xu. Gaps in the Lee--Yang measure of a periodic ferromagnet. \href{https://doi.org/10.5281/zenodo.25649197}{Zenodo 25649197} (2026).
+\bibitem{Xscale} S. Xu. The scaled Lee--Yang edge in the disordered three-dimensional Ising model. \href{https://doi.org/10.5281/zenodo.25649205}{Zenodo 25649205} (2026).
+\bibitem{Xwindow} S. Xu. The critical window for integer thresholds in the cubic Ising model. \href{https://doi.org/10.5281/zenodo.25649138}{Zenodo 25649138} (2026).
+\bibitem{Ximag} S. Xu. Correlation inequalities in an imaginary field and the Lee--Yang edge. \href{https://doi.org/10.5281/zenodo.25713839}{Zenodo 25713839} (2026).
+\bibitem{Xray} S. Xu. Magnetic response and Lee--Yang zero counts at the layered Ising transition. \href{https://doi.org/10.5281/zenodo.25713837}{Zenodo 25713837} (2026).
+\bibitem{comp} K. H\"ubner. \href{https://github.com/huebner21/ising-correlations/releases/tag/lee-yang-edge-v1}{Lean companion and finite checks for this article}. GitHub, release 1 (2 January 2027). Lean 4.24.0, mathlib v4.24.0.
+\end{thebibliography}
+\endgroup
+\end{document}
